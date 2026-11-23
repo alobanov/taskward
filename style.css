@@ -586,6 +586,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: cent
 footer a { text-decoration: none; }
 footer a:hover { color: var(--on-desk); }
 footer .by { margin-left: auto; }
+footer .badge { display: inline-flex; line-height: 0; }
+footer .badge img { display: block; }
 
 /* The privacy policy and support: one long card. */
 .doc { padding: 46px 52px; margin: 30px auto 80px; max-width: 760px; }
