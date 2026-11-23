@@ -772,7 +772,7 @@ def landing(lang):
 <article class="feature" id="mac">
 <div class="say"><h2>{t['mac_h']}</h2><p>{t['mac_say']}</p></div>
 <div class="show"><div class="macs">
-<img src="{base}img/{lang}-mac-5.webp" alt="" width="2240" height="1400" loading="lazy">
+<img src="{base}img/{lang}-mac-6.webp" alt="" width="2240" height="1400" loading="lazy">
 <img src="{base}img/{lang}-mac-2.webp" alt="" width="2240" height="1400" loading="lazy">
 <img src="{base}img/{lang}-mac-1.webp" alt="{t['mac_alt']}" width="2240" height="1400" loading="lazy">
 </div></div>
