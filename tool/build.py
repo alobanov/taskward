@@ -406,6 +406,9 @@ T = {
 
 
 NEWS = {'en': 'What’s new', 'ru': 'Что нового'}
+# The newest version, by What's new in the bar: the app kept up, shown on every page.
+from releases import RELEASES as _R
+LATEST = _R[0]['v']
 
 
 def icon(name, cls='icon'):
@@ -506,7 +509,7 @@ def bar(t, base, lang, home):
     news = f'{base}{"ru/" if lang == "ru" else ""}changelog/'
     return f'''<header class="wrap top">
 <a class="brand" href="{home}"><img src="{base}img/icon.png" alt="" width="40" height="40">Taskward</a>
-<nav aria-label="Sections">{links}<a class="hide-sm" href="{news}">{NEWS[lang]}</a><a class="hide-sm" href="{priv}">{t['nav'][3]}</a><a href="{sup}">{t['nav'][4]}</a><a href="{href}" lang="{'ru' if lang == 'en' else 'en'}">{other}</a></nav>
+<nav aria-label="Sections">{links}<a class="news" href="{news}"><i aria-hidden="true"></i>{NEWS[lang]}<span class="fresh">{LATEST}</span></a><a class="hide-sm" href="{priv}">{t['nav'][3]}</a><a href="{sup}">{t['nav'][4]}</a><a href="{href}" lang="{'ru' if lang == 'en' else 'en'}">{other}</a></nav>
 </header>'''
 
 

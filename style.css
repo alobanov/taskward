@@ -76,7 +76,8 @@ a { color: inherit; }
 .top nav { display: flex; align-items: center; gap: 20px; font-size: 16px; }
 .top nav a { text-decoration: none; color: var(--on-desk-soft); }
 .top nav a:hover { color: var(--on-desk); }
-@media (max-width: 720px) { .top nav .hide-sm { display: none; } }
+@media (max-width: 720px) { .top nav .hide-sm { display: none; } .top nav { gap: 14px; font-size: 15px; } }
+@media (max-width: 440px) { .news .fresh { display: none; } }
 
 .button {
   display: inline-flex; align-items: center; gap: 10px;
@@ -653,6 +654,11 @@ footer .badge img { display: block; }
 .safe { list-style: none; padding: 0; margin: 8px 0 0; }
 .safe li { display: flex; gap: 10px; padding: 6px 0; }
 .safe .icon { width: 18px; height: 18px; margin-top: 4px; color: var(--pencil); }
+/* What's new in the bar: a red dot before it and the newest version after it, on every page
+   and on a phone too, so the app is seen kept up. */
+.top nav a.news { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.news i { width: 7px; height: 7px; border-radius: 50%; background: var(--seal); }
+.news .fresh { font-size: 12px; line-height: 1.6; padding: 0 7px; border-radius: 999px; color: #fff; background: var(--seal); }
 /* What's new: a version's number large, when it came out and on what in pencil; its changes
    that matter each by its mark in its list's colour; the rest labelled; versions parted by a
    dashed rule drawn by hand. */
