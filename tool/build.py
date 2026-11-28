@@ -6,6 +6,9 @@ the landing page, the privacy policy and support.
 import json
 import re
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 SITE = Path(__file__).resolve().parent.parent
 URL = 'https://alobanov.github.io/taskward/'
@@ -402,6 +405,9 @@ T = {
 }
 
 
+NEWS = {'en': 'What’s new', 'ru': 'Что нового'}
+
+
 def icon(name, cls='icon'):
     return f'<svg class="{cls}" aria-hidden="true"><use href="{{base}}img/icons.svg#{name}"/></svg>'
 
@@ -497,9 +503,10 @@ def bar(t, base, lang, home):
     )
     priv = f'{base}{"ru/" if lang == "ru" else ""}privacy/'
     sup = f'{base}{"ru/" if lang == "ru" else ""}support/'
+    news = f'{base}{"ru/" if lang == "ru" else ""}changelog/'
     return f'''<header class="wrap top">
 <a class="brand" href="{home}"><img src="{base}img/icon.png" alt="" width="40" height="40">Taskward</a>
-<nav aria-label="Sections">{links}<a class="hide-sm" href="{priv}">{t['nav'][3]}</a><a href="{sup}">{t['nav'][4]}</a><a href="{href}" lang="{'ru' if lang == 'en' else 'en'}">{other}</a></nav>
+<nav aria-label="Sections">{links}<a class="hide-sm" href="{news}">{NEWS[lang]}</a><a class="hide-sm" href="{priv}">{t['nav'][3]}</a><a href="{sup}">{t['nav'][4]}</a><a href="{href}" lang="{'ru' if lang == 'en' else 'en'}">{other}</a></nav>
 </header>'''
 
 
@@ -507,6 +514,7 @@ def foot(t, base, lang):
     other, href = t['other']
     pre = 'ru/' if lang == 'ru' else ''
     return f'''<footer><div class="wrap">
+<a href="{base}{pre}changelog/">{NEWS[lang]}</a>
 <a href="{base}{pre}support/">{t['support']}</a>
 <a href="{base}{pre}assistants/">{'Ассистенты' if lang == 'ru' else 'Assistants'}</a>
 <a href="{base}{pre}privacy/">{t['privacy']}</a>
@@ -1468,6 +1476,87 @@ def doc(lang, kind, pages):
     return page.replace('{base}', depth)
 
 
+# What's new: every version, the newest first (tool/releases.py), as Boop's site has it — a
+# version's number large and when it came out, a line of what it is about, its changes that
+# matter each by its mark, and the rest labelled new, better or fixed.
+MONTHS = {
+    'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+           'October', 'November', 'December'],
+    'ru': ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября',
+           'октября', 'ноября', 'декабря'],
+    'ru_alone': ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь',
+                 'октябрь', 'ноябрь', 'декабрь'],
+}
+CL = {
+    'en': {'title': 'What’s new', 'desc': 'Every version of Taskward, the newest first.',
+           'soon': 'On review — coming soon', 'rest': 'Everything else in {v}', 'first': 'What was in it',
+           'labels': {'new': 'New', 'better': 'Better', 'fixed': 'Fixed'}, 'mac': 'Mac', 'pro': 'Pro',
+           'on': {'iphone': 'iPhone', 'mac': 'Mac'}},
+    'ru': {'title': 'Что нового', 'desc': 'Все версии Taskward, новые сверху.',
+           'soon': 'На проверке — скоро', 'rest': 'Всё остальное в {v}', 'first': 'Что в ней было',
+           'labels': {'new': 'Новое', 'better': 'Лучше', 'fixed': 'Исправлено'}, 'mac': 'Mac', 'pro': 'Pro',
+           'on': {'iphone': 'iPhone', 'mac': 'Mac'}},
+}
+
+
+def _when(lang, when):
+    if when is None:
+        return CL[lang]['soon']
+    if len(when) == 2:
+        y, m = when
+        return f'{MONTHS["ru_alone"][m - 1].capitalize()} {y}' if lang == 'ru' else f'{MONTHS["en"][m - 1]} {y}'
+    y, m, d = when
+    return f'{d} {MONTHS["ru"][m - 1]} {y}' if lang == 'ru' else f'{MONTHS["en"][m - 1]} {d}, {y}'
+
+
+def _marks(lang, marks):
+    return ''.join(f' <span class="mark-{m}">{CL[lang][m]}</span>' for m in marks)
+
+
+def changelog(lang):
+    from releases import RELEASES
+    t = T[lang]
+    c = CL[lang]
+    depth = '../' if lang == 'en' else '../../'
+    home = depth if lang == 'en' else depth + 'ru/'
+    assistants = f'{depth}{"ru/" if lang == "ru" else ""}assistants/'
+    out = []
+    for r in RELEASES:
+        v = r['v']
+        on = ' · '.join(c['on'][p] for p in r['on'])
+        soon = ' soon' if r['when'] is None else ''
+        parts = [f'<section class="release" id="v{v}">',
+                 f'<header class="rel-head"><h2>{v}</h2><span class="when{soon}">{_when(lang, r["when"])}</span>'
+                 f'<span class="on">{on}</span></header>',
+                 f'<p class="tagline">{r["line"][lang]}</p>']
+        for mark, colour, marks, words in r['changes']:
+            h, p = words[lang]
+            p = p.replace('{assistants}', assistants)
+            parts.append(f'<div class="change"><span class="spot" style="--c:{colour}">{icon(mark)}</span>'
+                         f'<div><h3>{h}{_marks(lang, marks)}</h3><p>{p}</p></div></div>')
+        if r.get('first'):
+            parts.append(f'<h3 class="more">{c["first"]}</h3><ul class="rest plain">'
+                         + ''.join(f'<li>{x}</li>' for x in r['first'][lang]) + '</ul>')
+        if r['rest']:
+            parts.append(f'<h3 class="more">{c["rest"].format(v=v)}</h3><ul class="rest">'
+                         + ''.join(f'<li><span class="label {k}">{c["labels"][k]}</span>{w[lang]}{_marks(lang, m)}</li>'
+                                   for k, m, w in r['rest']) + '</ul>')
+        parts.append('</section>')
+        out.append('\n'.join(parts))
+    t2 = dict(t)
+    t2['other'] = (t['other'][0], ('../../changelog/' if lang == 'ru' else '../ru/changelog/'))
+    page = head(lang, f'{c["title"]} · Taskward', c['desc'], 'changelog/', depth) + f'''<body>
+{bar(t2, depth, lang, home)}
+<main class="wrap"><article class="paper doc changelog"><h1>{c['title']}</h1>
+{chr(10).join(out)}
+</article></main>
+{foot(t2, depth, lang)}
+</body>
+</html>
+'''
+    return page.replace('{base}', depth)
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
@@ -1479,9 +1568,10 @@ for lang in ['en', 'ru']:
     write(pre / 'privacy/index.html', doc(lang, 'privacy', PRIVACY))
     write(pre / 'support/index.html', doc(lang, 'support', SUPPORT))
     write(pre / 'assistants/index.html', assistants(lang))
+    write(pre / 'changelog/index.html', changelog(lang))
 write(SITE / '.nojekyll', '')
 write(SITE / '404.html', '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/taskward/"><title>Taskward</title>')
 write(SITE / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-      + ''.join(f'<url><loc>{URL}{p}</loc></url>' for p in ['', 'privacy/', 'support/', 'assistants/', 'ru/', 'ru/privacy/', 'ru/support/', 'ru/assistants/'])
+      + ''.join(f'<url><loc>{URL}{p}</loc></url>' for p in ['', 'privacy/', 'support/', 'assistants/', 'changelog/', 'ru/', 'ru/privacy/', 'ru/support/', 'ru/assistants/', 'ru/changelog/'])
       + '</urlset>\n')
 print('written')
