@@ -12,7 +12,54 @@ BLUE, RED, GREEN, ORANGE, VIOLET, YELLOW = '#4AA8F0', '#FF6B5E', '#3FB27F', '#FF
 
 RELEASES = [
     {
-        'v': '1.0.6', 'when': None, 'on': ['iphone', 'mac'],
+        'v': '1.0.8', 'when': (2026, 12, 2), 'on': ['iphone', 'mac'],
+        'line': {'en': 'Tags in colour, and a second set of icons.',
+                 'ru': 'Теги в цвете и второй набор иконок.'},
+        'changes': [
+            ('tag', ORANGE, ['pro'],
+             {'en': ('Tag colours', 'Tap a tag in Settings → Tags and pick one of thirteen colours. The tag '
+                     'wears it everywhere — in your lists, on a task, in the filter — and a dot marks the '
+                     'colours other tags already use.'),
+              'ru': ('Цвета тегов', 'Нажми на тег в Настройках → Теги и выбери один из тринадцати цветов. '
+                     'Тег будет в нём везде — в списках, в задаче, в фильтре, — а точка показывает, какие '
+                     'цвета уже заняты другими тегами.')}),
+            ('magic', VIOLET, [],
+             {'en': ('Fine lines', 'A second set of icons: thin and even in place of the hand-drawn ones, '
+                     'all through the app. Settings → Appearance → Icons.'),
+              'ru': ('Тонкие линии', 'Второй набор иконок: тонкие и ровные вместо рисованных — во всём '
+                     'приложении. Настройки → Внешний вид → Иконки.')}),
+        ],
+        'rest': [],
+    },
+    {
+        'v': '1.0.7', 'when': (2026, 12), 'on': ['iphone', 'mac'],
+        'line': {'en': 'Link previews, room to write in a new task, and a quicker app.',
+                 'ru': 'Превью ссылок, место для письма в новой задаче и приложение быстрее.'},
+        'changes': [
+            ('export', BLUE, [],
+             {'en': ('Link previews', 'Hold a link in a task’s notes and choose Load Preview: its picture, '
+                     'title and site appear under the notes.'),
+              'ru': ('Превью ссылок', 'Удерживай ссылку в заметках задачи и выбери «Подгрузить превью»: '
+                     'картинка, заголовок и сайт появятся под заметками.')}),
+            ('add', GREEN, [],
+             {'en': ('Room to write', 'A new task has more space for notes, and on iPhone it opens at the '
+                     'top of the screen, above the keyboard.'),
+              'ru': ('Есть где писать', 'В новой задаче больше места для заметок, а на iPhone она '
+                     'открывается вверху экрана, над клавиатурой.')}),
+            ('time', ORANGE, [],
+             {'en': ('Smoother, lighter on the battery', 'Tasks open faster, and long lists stay quick.'),
+              'ru': ('Плавнее и бережнее к батарее', 'Задачи открываются быстрее, длинные списки не '
+                     'тормозят.')}),
+        ],
+        'rest': [
+            ('better', [], {'en': 'Projects: a project’s notes right under its name, its tags below them.',
+                            'ru': 'Проекты: заметки проекта сразу под названием, а теги — под ними.'}),
+            ('better', [], {'en': 'The last project in the card file is shown whole above Today.',
+                            'ru': 'Последний проект в картотеке виден целиком над «Сегодня».'}),
+        ],
+    },
+    {
+        'v': '1.0.6', 'when': (2026, 11, 30), 'on': ['iphone', 'mac'],
         'line': {'en': 'Writing in zen on any theme’s paper, and the desk you love under any palette.',
                  'ru': 'Дзен-письмо на бумаге любой темы, а любимый стол — под любой палитрой.'},
         'changes': [
