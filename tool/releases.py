@@ -12,6 +12,35 @@ BLUE, RED, GREEN, ORANGE, VIOLET, YELLOW = '#4AA8F0', '#FF6B5E', '#3FB27F', '#FF
 
 RELEASES = [
     {
+        'v': '1.0.9', 'when': (2026, 12, 8), 'on': ['iphone', 'mac'],
+        'line': {'en': 'New fonts, links at a glance, and new looks for the home bar.',
+                 'ru': 'Новые шрифты, ссылки видно сразу и новые варианты нижней панели.'},
+        'changes': [
+            ('export', BLUE, [],
+             {'en': ('Links at a glance', 'A task whose notes are just a link shows a link mark and the '
+                     'site. In the Inbox they gather under Caught on the Web.'),
+              'ru': ('Ссылки видно сразу', 'У задачи, где в заметке только ссылка, значок и название '
+                     'сайта. Во «Входящих» такие задачи собираются в раздел «Поймано в сети».')}),
+            ('note', VIOLET, [],
+             {'en': ('New fonts', 'Inter and Open Runde in place of the system ones, smoother and softer.'),
+              'ru': ('Новые шрифты', 'Inter и Open Runde вместо системных, ровнее и мягче.')}),
+            ('darkThemeFilled', ORANGE, [],
+             {'en': ('New home bar looks', 'Graphite, black, blue ink and paper.'),
+              'ru': ('Новые варианты нижней панели', 'Графит, чёрный, синие чернила и бумага.')}),
+        ],
+        'rest': [
+            ('better', [], {'en': 'Calendar events in Today sit on a patch of their own.',
+                            'ru': 'События календаря в «Сегодня» лежат на своей подложке.'}),
+            ('better', [], {'en': 'Task circles in widgets are drawn by hand, as in the app.',
+                            'ru': 'Кружки задач в виджетах нарисованы от руки, как в приложении.'}),
+            ('better', ['mac'], {'en': 'Text sized like the sidebar, right-click a link for its menu, '
+                                       'hand-drawn circles in the menu bar.',
+                                 'ru': 'Текст размером с боковую панель, правый клик по ссылке открывает '
+                                       'её меню, кружки в строке меню нарисованы от руки.'}),
+            ('fixed', [], {'en': 'Small fixes.', 'ru': 'Мелкие исправления.'}),
+        ],
+    },
+    {
         'v': '1.0.8', 'when': (2026, 12, 2), 'on': ['iphone', 'mac'],
         'line': {'en': 'Tags in colour, and a second set of icons.',
                  'ru': 'Теги в цвете и второй набор иконок.'},
