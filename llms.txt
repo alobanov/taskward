@@ -1,0 +1,12 @@
+# Taskward
+
+> A calm to-do list for iPhone and Mac. Every list is a paper card on your desk: Today in front, the rest in a wooden holder behind it. Write a task the way you’d say it, and work your day from one card. No account, no ads, kept in your own iCloud. Free to use. Pro for more. Made by Aleksei Lobanov. On the App Store: https://apps.apple.com/app/id6825748644
+
+## Site
+
+- [Taskward](https://alobanov.github.io/taskward/): A calm to-do list for iPhone and Mac. Every list is a paper card on your desk: Today in front, the rest in a wooden holder behind it.
+- [Taskward, in Russian](https://alobanov.github.io/taskward/ru/): The same landing page in Russian.
+- [Assistants](https://alobanov.github.io/taskward/assistants/): Let Claude, Codex, Gemini, Grok — any AI agent that speaks MCP — plan into Taskward on your Mac.
+- [What’s new](https://alobanov.github.io/taskward/changelog/): Every version of Taskward, the newest first.
+- [Support](https://alobanov.github.io/taskward/support/): Questions and answers, and how to write to the developer.
+- [Privacy policy](https://alobanov.github.io/taskward/privacy/): What happens to what you write in Taskward: nothing you write reaches us.

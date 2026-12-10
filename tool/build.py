@@ -462,7 +462,7 @@ def sig(name):
     return f'<svg class="sig" viewBox="0 0 24 24" aria-hidden="true">{SIG[name]}</svg>'
 
 
-def head(lang, title, desc, path, base):
+def head(lang, title, desc, path, base, ld=None):
     other = 'ru' if lang == 'en' else 'en'
     here = URL + ('ru/' if lang == 'ru' else '') + path
     there = URL + ('ru/' if other == 'ru' else '') + path
@@ -474,7 +474,7 @@ def head(lang, title, desc, path, base):
 <meta name="apple-itunes-app" content="app-id=6825748644">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{here}">
+{ld_script(ld)}<link rel="canonical" href="{here}">
 <link rel="alternate" hreflang="{lang}" href="{here}">
 <link rel="alternate" hreflang="{other}" href="{there}">
 <link rel="alternate" hreflang="x-default" href="{URL + path}">
@@ -496,6 +496,42 @@ def head(lang, title, desc, path, base):
 <script src="{base}app.js?v={VERSION}" defer></script>
 </head>
 '''
+
+
+# Structured data for search engines and assistants (schema.org, as JSON-LD): what the app is,
+# on the landing, and the questions a page answers where it lists them. Only what the page says.
+def ld_script(ld):
+    if not ld:
+        return ''
+    text = json.dumps(ld, ensure_ascii=False, indent=1).replace('</', '<\\/')
+    return f'<script type="application/ld+json">\n{text}\n</script>\n'
+
+
+def plain(html):
+    """A line of the page's HTML as text: its tags dropped, its entities read."""
+    from html import unescape
+    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', html))).strip()
+
+
+def app_ld(lang):
+    t = T[lang]
+    offers = [{'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}] + [
+        {'@type': 'Offer', 'name': f'Pro {name}', 'price': price.lstrip('$'), 'priceCurrency': 'USD'}
+        for name, price, _ in t['prices']]
+    return {
+        '@context': 'https://schema.org', '@type': 'SoftwareApplication',
+        'name': 'Taskward', 'applicationCategory': 'ProductivityApplication',
+        'operatingSystem': 'iOS, macOS', 'inLanguage': lang,
+        'url': URL + ('ru/' if lang == 'ru' else ''), 'image': f'{URL}img/og-{lang}.jpg',
+        'author': {'@type': 'Person', 'name': 'Aleksei Lobanov'},
+        'downloadUrl': STORE, 'description': t['desc'], 'offers': offers,
+    }
+
+
+def faq_ld(pairs):
+    return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}}
+        for q, a in pairs]}
 
 
 def bar(t, base, lang, home):
@@ -652,7 +688,7 @@ def landing(lang):
             + ''.join(f'<h4 class="plan-heading">{h}</h4><ul class="rows">{"".join(_plan_row(*r) for r in rows)}</ul>'
                       for h, rows in c['headings'])
             + f'<p class="from">{icon("knight")}{c["from"]}</p></div>')
-    page = head(lang, t['title'], t['desc'], '', base) + f'''<body>
+    page = head(lang, t['title'], t['desc'], '', base, app_ld(lang)) + f'''<body>
 {bar(t, base, lang, home)}
 <main>
 <section class="hero"><div class="wrap hero-in">
@@ -1420,7 +1456,8 @@ def assistants(lang):
                     re.sub(r'\[[^\[\]{}]*\]', flat, update))
     safe = ''.join(f'<li>{icon("lock")}<span>{s}</span></li>' for s in a['safe'])
     faq = ''.join(f'<details><summary>{q}</summary><p>{ans}</p></details>' for q, ans in a['faq'])
-    page = head(lang, f'{a["title"]} · Taskward', a['desc'], 'assistants/', depth) + f'''<body>
+    page = head(lang, f'{a["title"]} · Taskward', a['desc'], 'assistants/', depth,
+                faq_ld([(q, ans.replace('{mail}', MAIL)) for q, ans in a['faq']])) + f'''<body>
 {bar(t2, depth, lang, home)}
 <main class="wrap assist">
 <section class="assist-hero">
@@ -1474,7 +1511,9 @@ def doc(lang, kind, pages):
                f'{UPDATED[lang]}</p>') if kind == 'privacy' else ''
     t2 = dict(t)
     t2['other'] = (t['other'][0], (f'../../{kind}/' if lang == 'ru' else f'../ru/{kind}/'))
-    page = head(lang, f'{title} · Taskward', t['desc'], f'{kind}/', depth) + f'''<body>
+    # Support's questions, each a heading and the paragraph under it.
+    qa = re.findall(r'<h2>(.+?)</h2>\s*<p>(.+?)</p>', body, re.S) if kind == 'support' else []
+    page = head(lang, f'{title} · Taskward', t['desc'], f'{kind}/', depth, faq_ld(qa) if qa else None) + f'''<body>
 {bar(t2, depth, lang, home)}
 <main class="wrap"><article class="paper doc"><h1>{title}</h1>{updated}{body}</article></main>
 {foot(t2, depth, lang)}
@@ -1582,4 +1621,20 @@ write(SITE / '404.html', '<!doctype html><meta charset="utf-8"><meta http-equiv=
 write(SITE / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
       + ''.join(f'<url><loc>{URL}{p}</loc></url>' for p in ['', 'privacy/', 'support/', 'assistants/', 'changelog/', 'ru/', 'ru/privacy/', 'ru/support/', 'ru/assistants/', 'ru/changelog/'])
       + '</urlset>\n')
+# llms.txt (llmstxt.org): the site in a few lines for AI assistants, from the pages' own words.
+# Not in the sitemap.
+e, a_en = T['en'], A['en']
+write(SITE / 'llms.txt', f'''# Taskward
+
+> {e['desc']} {e['lede'][1].split('. ', 1)[1]} {e['small'].replace(' · ', ', ')}. {e['pro_h']} Made by Aleksei Lobanov. On the App Store: {STORE}
+
+## Site
+
+- [Taskward]({URL}): {e['desc']}
+- [Taskward, in Russian]({URL}ru/): The same landing page in Russian.
+- [Assistants]({URL}assistants/): {a_en['desc']}
+- [What’s new]({URL}changelog/): {CL['en']['desc']}
+- [Support]({URL}support/): Questions and answers, and how to write to the developer.
+- [Privacy policy]({URL}privacy/): What happens to what you write in Taskward: nothing you write reaches us.
+''')
 print('written')

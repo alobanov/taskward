@@ -6,6 +6,46 @@
 <meta name="apple-itunes-app" content="app-id=6825748644">
 <title>Ассистенты · Taskward</title>
 <meta name="description" content="Пусть Claude, Codex, Gemini, Grok — любой ИИ-агент с поддержкой MCP — планирует в Taskward на твоём Маке.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "А на iPhone работает?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Дверь — на Маке. Что записано там, приедет на iPhone через iCloud за секунды."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Taskward должен быть открыт?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да: сервер — это само Мак-приложение. Если оно закрыто, ассистент скажет, что не может подключиться."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Какие ассистенты подходят?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Любой агент, который умеет MCP по HTTP: Claude Code, Codex, Gemini CLI, Grok, Cursor и другие. Claude Code подключается командой выше; любому другому дай адрес http://127.0.0.1:47823/mcp и токен в заголовке Bearer. Claude Desktop запускает только локальные stdio-серверы; между ними можно поставить мост вроде mcp-remote."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Пишет, что не смог открыть порт.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Порт 47823 занят другим приложением. Закрой его или напиши мне."
+   }
+  }
+ ]
+}
+</script>
 <link rel="canonical" href="https://alobanov.github.io/taskward/ru/assistants/">
 <link rel="alternate" hreflang="ru" href="https://alobanov.github.io/taskward/ru/assistants/">
 <link rel="alternate" hreflang="en" href="https://alobanov.github.io/taskward/assistants/">
