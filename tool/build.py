@@ -557,6 +557,8 @@ def foot(t, base, lang):
 <a href="{base}{pre}support/">{t['support']}</a>
 <a href="{base}{pre}assistants/">{'Ассистенты' if lang == 'ru' else 'Assistants'}</a>
 <a href="{base}{pre}privacy/">{t['privacy']}</a>
+<a href="{base}{pre}things-alternative/">{'Альтернатива Things 3' if lang == 'ru' else 'Things 3 alternative'}</a>
+<a href="{base}{pre}todoist-alternative/">{'Альтернатива Todoist' if lang == 'ru' else 'Todoist alternative'}</a>
 <a href="{href}">{other}</a>
 <span class="by">{t['by']}</span>
 </div></footer>'''
@@ -1604,6 +1606,436 @@ def changelog(lang):
     return page.replace('{base}', depth)
 
 
+# Alternatives: Taskward beside Things 3 and beside Todoist, a page each, for those who look for
+# one in its place. Fair to both: who each suits, a short table, where the other is better, where
+# Taskward differs, questions. The other app's facts only as its maker's site and its App Store
+# pages had them in December 2026, each linked under Sources; Taskward's only in this file's words.
+# Not affiliated, no logos, no screenshots of theirs.
+CMP_WORDS = {
+    'en': {'asof': 'As of December 2026', 'toc': 'On this page', 'cta_small': T['en']['small'],
+           'suits_h': 'Who each one suits', 'table_h': 'Side by side', 'better_h': 'Where {x} is better',
+           'differs_h': 'Where Taskward differs', 'faq_h': 'Questions', 'sources_h': 'Sources',
+           'other_h': 'Also compared', 'col': 'Taskward'},
+    'ru': {'asof': 'По состоянию на декабрь 2026', 'toc': 'На странице', 'cta_small': T['ru']['small'],
+           'suits_h': 'Кому что подойдёт', 'table_h': 'Рядом', 'better_h': 'В чём {x} лучше',
+           'differs_h': 'Чем отличается Taskward', 'faq_h': 'Вопросы', 'sources_h': 'Источники',
+           'other_h': 'Ещё сравнение', 'col': 'Taskward'},
+}
+
+CMP = {
+    'things': {
+        'name': 'Things 3',
+        'sources': [
+            ('Things 3 for iPhone, App Store (US)', 'https://apps.apple.com/us/app/things-3/id904237743'),
+            ('Things 3 for Mac, App Store (US)', 'https://apps.apple.com/us/app/things-3/id904280696'),
+            ('Things 3 for iPad, App Store (US)', 'https://apps.apple.com/us/app/things-3-for-ipad/id904244226'),
+            ('Things, Cultured Code', 'https://culturedcode.com/things/'),
+            ('Things features', 'https://culturedcode.com/things/features/'),
+            ('Syncing with Things Cloud', 'https://culturedcode.com/things/support/articles/2803586/'),
+            ('Using the OS Share feature', 'https://culturedcode.com/things/support/articles/2803566/'),
+            ('Things blog', 'https://culturedcode.com/things/blog/'),
+        ],
+        'en': {
+            'title': 'Things 3 alternative, free: Taskward and Things 3 compared',
+            'desc': 'Looking for a free Things 3 alternative for iPhone and Mac? A fair comparison of '
+                    'Taskward and Things 3 as of December 2026: price, platforms, account, sync, dates in '
+                    'plain words, calendar.',
+            'h1': 'Taskward and Things 3, side by side',
+            'lede': 'Both are calm to-do lists for Apple devices. They differ in how you pay, how your tasks '
+                    'travel between devices and what each adds. This page puts them side by side as fairly '
+                    'as we can; Taskward is ours, so say if anything about Things is out of date.',
+            'suits': [
+                ('Things 3 suits you if', [
+                    'you want one polished app on Mac, iPhone, iPad, Apple Watch and Apple Vision Pro;',
+                    'you would rather pay once for each app than subscribe;',
+                    'you plan big projects with headings, and use Siri and Shortcuts.']),
+                ('Taskward suits you if', [
+                    'you want a whole to-do list free, for good, with no trial clock;',
+                    'you want iPhone and Mac in step with no account to make, through your own iCloud;',
+                    'you like to type a day the way you would say it — “gym tomorrow at 9” — in English or Russian.']),
+            ],
+            'rows': [
+                ('Price', 'Free to use, for good. Pro if you want more: $2.99 a month, $29.99 a year or $69.99 once',
+                 'Bought once, an app per device: Mac $49.99; iPhone, with Apple Watch, $9.99; iPad $19.99; '
+                 'Vision Pro sold separately. A 15-day free trial on Mac'),
+                ('Platforms', 'iPhone and Mac', 'Mac, iPhone, iPad, Apple Watch, Apple Vision Pro'),
+                ('Account', 'None, ever',
+                 'None to use it; to sync, a free Things Cloud account made with an email address (not your Apple Account)'),
+                ('Where tasks live', 'On your devices and in your own iCloud, which we can’t read',
+                 'On your devices, synced through Cultured Code’s Things Cloud, encrypted at rest on its servers'),
+                ('Dates in words', 'Typed in the task itself — “gym tomorrow at 9” — in English and Russian; free',
+                 'Recognised when typed into a to-do’s When field'),
+                ('Calendar events', 'Beside your tasks, and your day by the hour (Pro)',
+                 'Shown with your to-dos in Today and Upcoming'),
+                ('Sharing lists', 'Your lists are yours alone, in your iCloud',
+                 'No real-time sharing; a list can be sent as plain text'),
+                ('Widgets', 'Lock Screen; Home Screen with Pro', 'Home Screen and Lock Screen'),
+            ],
+            'better': [
+                ('Years of polish', 'Things 3 is a mature app, refined release after release; Cultured Code’s '
+                 'site notes it was Mac App of the Year in the 2026 App Store Awards.'),
+                ('More devices', 'Apps of its own for iPad, Apple Watch and Apple Vision Pro; this autumn also '
+                 'touch Macs and the foldable iPhone Duo.'),
+                ('Pay once', 'Each app is bought once, with no in-app purchases listed in the App Store, and '
+                 'its sync is free with it. Deadlines, tags and calendar events come with the purchase, while '
+                 'in Taskward they are part of Pro.'),
+                ('Big projects', 'Headings split a project into stages, and dragging a heading moves its '
+                 'whole group of to-dos. Siri, Shortcuts and Spotlight work with it.'),
+            ],
+            'differs': [
+                ('Free for good', 'Every list, projects and areas without limit, days and reminders written as '
+                 'you’d say them, checklists, notes in Markdown, the focus timer and iCloud sync between iPhone '
+                 'and Mac, without paying. Pro adds deadlines, tags, the calendar, dictation and more.'),
+                ('No account at all', 'Your tasks live on your devices and in your own iCloud, which we can’t '
+                 'read. Nothing to sign up for, nothing to log in to.'),
+                ('Write it as you’d say it', 'Type a day into the task itself, in English or Russian; the day '
+                 'and the reminder set themselves. With Pro, say your whole day aloud and get it back as tasks.'),
+                ('Plans from Claude', 'On a Mac with Pro, Claude and other AI assistants read your lists and '
+                 'write plans into them. <a href="{base}{pre}assistants/">How it works</a>.'),
+                ('Paper cards', 'Every list is a paper card on your desk: Today in front, the rest in an oak '
+                 'holder behind it.'),
+            ],
+            'faq': [
+                ('Is there a free alternative to Things 3?',
+                 'Taskward is free to use for good, with no trial clock: every list, projects and areas without '
+                 'limit, dates written in words, checklists and iCloud sync between iPhone and Mac. Pro is $2.99 '
+                 'a month, $29.99 a year or $69.99 once in the US App Store. Things 3 is bought once per device: '
+                 '$49.99 on Mac, $9.99 on iPhone and $19.99 on iPad in the US App Store as of December 2026, '
+                 'with a 15-day free trial on Mac.'),
+                ('Do I need an account?',
+                 'Not for Taskward: it keeps iPhone and Mac in step through your own iCloud. Things 3 syncs '
+                 'through Things Cloud, a free account made with an email address; your Apple Account can’t '
+                 'be used for it.'),
+                ('Can I share a list with someone?',
+                 'Things 3 has no real-time sharing as of December 2026; a list can be sent as plain text. '
+                 'Taskward is made for your own lists, kept in your own iCloud. If you plan with others, '
+                 'look at an app built for teams.'),
+                ('Does Taskward run on iPad or Apple Watch?',
+                 'Taskward is a to-do list for iPhone and Mac. Things 3 also has apps of its own for iPad, '
+                 'Apple Watch and Apple Vision Pro.'),
+            ],
+            'note': 'Things is a trademark of Cultured Code GmbH & Co. KG. Taskward is not affiliated with '
+                    'or endorsed by Cultured Code. Prices are those of the US App Store; other countries have '
+                    'their own.',
+        },
+        'ru': {
+            'title': 'Бесплатная альтернатива Things 3: сравнение с Taskward',
+            'desc': 'Ищешь бесплатную альтернативу Things 3 для iPhone и Mac? Честное сравнение Taskward и '
+                    'Things 3 на декабрь 2026: цена, платформы, аккаунт, синхронизация, даты словами, календарь.',
+            'h1': 'Taskward и Things 3 рядом',
+            'lede': 'Оба — спокойные списки дел для устройств Apple. Отличаются тем, как за них платят, как '
+                    'задачи попадают с устройства на устройство и что каждый добавляет. Здесь они рядом — так '
+                    'честно, как мы можем; Taskward наш, так что напиши, если что-то о Things устарело.',
+            'suits': [
+                ('Things 3 подойдёт, если', [
+                    'нужно одно отточенное приложение на Mac, iPhone, iPad, Apple Watch и Apple Vision Pro;',
+                    'хочется заплатить за каждое приложение один раз, а не подписываться;',
+                    'ведёшь большие проекты с заголовками и пользуешься Siri и Командами.']),
+                ('Taskward подойдёт, если', [
+                    'нужен полноценный список дел бесплатно и навсегда, без счётчика пробных дней;',
+                    'нужно, чтобы iPhone и Mac совпадали без всякого аккаунта, через твой собственный iCloud;',
+                    'нравится писать день, как говоришь, — «тренировка завтра в 9» — по-русски или по-английски.']),
+            ],
+            'rows': [
+                ('Цена', 'Бесплатно, навсегда. Pro — если нужно больше: $2.99 в месяц, $29.99 в год или $69.99 один раз',
+                 'Покупается один раз, отдельно на каждое устройство: Mac $49.99; iPhone вместе с Apple Watch $9.99; '
+                 'iPad $19.99; Vision Pro отдельно. На Mac 15 дней бесплатной пробы'),
+                ('Платформы', 'iPhone и Mac', 'Mac, iPhone, iPad, Apple Watch, Apple Vision Pro'),
+                ('Аккаунт', 'Не нужен вовсе',
+                 'Для работы не нужен; для синхронизации — бесплатный аккаунт Things Cloud на адрес почты (не Apple ID)'),
+                ('Где хранятся задачи', 'На твоих устройствах и в твоём iCloud — мы их не видим',
+                 'На устройствах; синхронизируются через Things Cloud от Cultured Code, на серверах зашифрованы'),
+                ('Даты словами', 'Прямо в задаче — «тренировка завтра в 9» — по-русски и по-английски; бесплатно',
+                 'Распознаются, если написать их в поле «Когда»'),
+                ('События календаря', 'Рядом с задачами и день по часам (Pro)',
+                 'Показываются вместе с задачами в «Сегодня» и «Планах»'),
+                ('Общие списки', 'Списки только твои, в твоём iCloud',
+                 'Совместной работы в реальном времени нет; список можно отправить простым текстом'),
+                ('Виджеты', 'Экран блокировки; экран «Домой» с Pro', 'Экран «Домой» и экран блокировки'),
+            ],
+            'better': [
+                ('Годы шлифовки', 'Things 3 — зрелое приложение, которое доводят от версии к версии; на сайте '
+                 'Cultured Code сказано, что в 2026 году оно стало «Приложением года для Mac» в App Store Awards.'),
+                ('Больше устройств', 'Собственные приложения для iPad, Apple Watch и Apple Vision Pro; этой осенью '
+                 'ещё и сенсорные Маки и складной iPhone Duo.'),
+                ('Платишь один раз', 'Каждое приложение покупается один раз, встроенных покупок App Store не указывает, '
+                 'синхронизация входит в цену. Сроки, теги и события календаря — тоже, а в Taskward это Pro.'),
+                ('Большие проекты', 'Заголовки делят проект на этапы, и заголовок переносится вместе со всеми '
+                 'своими задачами. Работают Siri, Команды и Spotlight.'),
+            ],
+            'differs': [
+                ('Бесплатно навсегда', 'Все списки, проекты и области без ограничений, дни и напоминания словами, '
+                 'чек-листы, заметки в Markdown, таймер фокуса и синхронизация iPhone и Mac через iCloud — без '
+                 'оплаты. Pro добавляет сроки, теги, календарь, диктовку и остальное.'),
+                ('Никакого аккаунта', 'Задачи живут на твоих устройствах и в твоём iCloud — мы их не видим. '
+                 'Не нужно ни регистрироваться, ни входить.'),
+                ('Пиши, как говоришь', 'Напиши день прямо в задаче, по-русски или по-английски, — день и '
+                 'напоминание поставятся сами. С Pro можно надиктовать весь день и получить его задачами.'),
+                ('Планы от Claude', 'На Маке с Pro Claude и другие ИИ-ассистенты читают твои списки и '
+                 'записывают в них планы. <a href="{base}{pre}assistants/">Как это работает</a>.'),
+                ('Бумажные карточки', 'Каждый список — бумажная карточка на столе: «Сегодня» впереди, '
+                 'остальные в дубовой подставке за ней.'),
+            ],
+            'faq': [
+                ('Есть ли бесплатная альтернатива Things 3?',
+                 'Taskward бесплатен навсегда, без счётчика пробных дней: все списки, проекты и области без '
+                 'ограничений, даты словами, чек-листы и синхронизация iPhone и Mac через iCloud. Pro стоит $2.99 '
+                 'в месяц, $29.99 в год или $69.99 один раз в американском App Store. Things 3 покупается один '
+                 'раз на каждое устройство: $49.99 на Mac, $9.99 на iPhone и $19.99 на iPad в американском App '
+                 'Store на декабрь 2026, на Mac есть 15 дней бесплатной пробы.'),
+                ('Нужен ли аккаунт?',
+                 'Для Taskward — нет: iPhone и Mac совпадают через твой собственный iCloud. Things 3 '
+                 'синхронизируется через Things Cloud — бесплатный аккаунт на адрес почты; Apple ID для него '
+                 'не подходит.'),
+                ('Можно ли поделиться списком?',
+                 'В Things 3 на декабрь 2026 совместной работы в реальном времени нет; список можно отправить '
+                 'простым текстом. Taskward сделан для твоих собственных списков в твоём iCloud. Если '
+                 'планируешь вместе с другими, смотри приложения для команд.'),
+                ('Работает ли Taskward на iPad или Apple Watch?',
+                 'Taskward — список дел для iPhone и Mac. У Things 3 есть и свои приложения для iPad, Apple Watch '
+                 'и Apple Vision Pro.'),
+            ],
+            'note': 'Things — товарный знак Cultured Code GmbH & Co. KG. Taskward не связан с Cultured Code и не '
+                    'одобрен ею. Цены — американского App Store, в других странах свои.',
+        },
+    },
+    'todoist': {
+        'name': 'Todoist',
+        'sources': [
+            ('Todoist pricing', 'https://www.todoist.com/pricing'),
+            ('Todoist downloads', 'https://www.todoist.com/downloads'),
+            ('Todoist security', 'https://www.todoist.com/security'),
+            ('Create a Todoist account', 'https://www.todoist.com/help/articles/create-a-todoist-account-lu9BkL'),
+            ('Introduction to recurring dates', 'https://www.todoist.com/help/articles/introduction-to-recurring-dates-YUYVJJAV'),
+            ('Todoist, App Store (US)', 'https://apps.apple.com/us/app/todoist-to-do-list-planner/id572688855'),
+        ],
+        'en': {
+            'title': 'Todoist alternative without an account: Taskward and Todoist compared',
+            'desc': 'Looking for a Todoist alternative with no account, for iPhone and Mac? A fair comparison '
+                    'of Taskward and Todoist as of December 2026: price, free limits, platforms, account, where '
+                    'tasks live, dates in plain words, sharing.',
+            'h1': 'Taskward and Todoist, side by side',
+            'lede': 'Todoist is everywhere and built for working with others; Taskward is a calm list of your '
+                    'own, on iPhone and Mac, with no account. This page puts them side by side as fairly as we '
+                    'can; Taskward is ours, so say if anything about Todoist is out of date.',
+            'suits': [
+                ('Todoist suits you if', [
+                    'you work on Windows, Linux, Android or the web as well as Apple devices;',
+                    'you share projects, assign tasks and comment with other people;',
+                    'you want automations and an MCP server, on Pro.']),
+                ('Taskward suits you if', [
+                    'you keep your own tasks on iPhone and Mac and want no account at all;',
+                    'you want your tasks in your own iCloud rather than on a service’s servers;',
+                    'you want a free version with no limit on lists, projects and areas.']),
+            ],
+            'rows': [
+                ('Price', 'Free to use, for good. Pro if you want more: $2.99 a month, $29.99 a year or $69.99 once',
+                 'Free Beginner plan. Pro: $5 a month billed yearly ($60), or $7 billed monthly; in the App Store '
+                 '$6.99 a month or $59.99 a year. Business: $8 per user a month billed yearly, or $10 monthly'),
+                ('Free version', 'Every list, and projects and areas without limit',
+                 '5 personal projects, 3 custom filter views, 1 connected calendar, 1 week of reporting history'),
+                ('Platforms', 'iPhone and Mac',
+                 'iPhone, iPad, Mac, Windows, Linux, Android, Apple Watch, Wear OS, the web; browser and email add-ons'),
+                ('Account', 'None, ever',
+                 'A Todoist account: an email and password, or Continue with Google or Apple'),
+                ('Where tasks live', 'On your devices and in your own iCloud, which we can’t read',
+                 'On Todoist’s servers, hosted on Amazon Web Services, encrypted at rest'),
+                ('Dates in words', 'Typed in the task itself — “gym tomorrow at 9” — in English and Russian; free',
+                 'Typed in Quick Add, repeats too — “every Monday”'),
+                ('Calendar', 'Your events beside your tasks, read on the device and never copied (Pro)',
+                 '1 connected calendar free, 3 on Pro; the calendar layout on Pro'),
+                ('Sharing', 'Your lists are yours alone, in your iCloud',
+                 'Share projects, assign tasks, comment; up to 5 people per personal project on the free plan, '
+                 'team workspaces on Business'),
+            ],
+            'better': [
+                ('Everywhere', 'Apps for Windows, Linux, Android and Wear OS as well as iPhone, iPad, Mac and '
+                 'Apple Watch, and the web: your tasks on any computer.'),
+                ('Working together', 'Shared projects, assigned tasks and comments, and team workspaces with roles '
+                 'and permissions on Business.'),
+                ('Repeats in words', 'Write “every Monday” or “every! 3 hours” in Quick Add; “every!” counts '
+                 'from when the task was done.'),
+                ('Automations', 'On Pro, Todoist Automations (beta) and its MCP server, auto backups and tasks '
+                 'from email.'),
+            ],
+            'differs': [
+                ('No account at all', 'Nothing to sign up for, nothing to log in to. Your tasks live on your '
+                 'devices and in your own iCloud, which we can’t read.'),
+                ('A free version without limits on lists', 'Every list, and projects and areas without limit, '
+                 'days and reminders written as you’d say them, checklists, notes in Markdown, the focus timer '
+                 'and iCloud sync between iPhone and Mac. Pro adds deadlines, tags, the calendar and more.'),
+                ('Made for one person’s day', 'Getting Things Done built in: Inbox, Today, Upcoming, Anytime and '
+                 'Someday, each a paper card on your desk.'),
+                ('Plans from Claude', 'On a Mac with Pro, Claude and other AI assistants read your lists and '
+                 'write plans into them. <a href="{base}{pre}assistants/">How it works</a>.'),
+                ('Pro once, if you like', 'Besides a month or a year, Pro can be bought once, for $69.99 in the '
+                 'US App Store.'),
+            ],
+            'faq': [
+                ('Is there a Todoist alternative that needs no account?',
+                 'Taskward needs no account: it keeps iPhone and Mac in step through your own iCloud, which we '
+                 'can’t read. Todoist works through a Todoist account, made with an email and password or with '
+                 'Google or Apple.'),
+                ('Is Taskward free?',
+                 'Yes, for good: every list, and projects and areas without limit. Pro is $2.99 a month, $29.99 a '
+                 'year or $69.99 once in the US App Store. Todoist’s free Beginner plan has 5 personal projects '
+                 'as of December 2026; Pro is $5 a month billed yearly or $7 billed monthly on its site.'),
+                ('Can I write dates in plain words, as in Todoist?',
+                 'Yes: type “gym tomorrow at 9” and the day and the reminder set themselves, in English and '
+                 'Russian, in the free version.'),
+                ('Does Taskward run on Windows or Android?',
+                 'Taskward is a to-do list for iPhone and Mac. If you need Windows, Linux, Android or the web, '
+                 'Todoist covers them.'),
+            ],
+            'note': 'Todoist is a trademark of Doist. Taskward is not affiliated with or endorsed by Doist. '
+                    'Prices are in US dollars; other countries have their own.',
+        },
+        'ru': {
+            'title': 'Альтернатива Todoist без аккаунта: сравнение с Taskward',
+            'desc': 'Ищешь альтернативу Todoist без аккаунта для iPhone и Mac? Честное сравнение Taskward и '
+                    'Todoist на декабрь 2026: цена, бесплатные ограничения, платформы, аккаунт, где хранятся '
+                    'задачи, даты словами, совместная работа.',
+            'h1': 'Taskward и Todoist рядом',
+            'lede': 'Todoist есть везде и сделан для работы с другими; Taskward — спокойный список твоих '
+                    'собственных дел на iPhone и Mac, без аккаунта. Здесь они рядом — так честно, как мы можем; '
+                    'Taskward наш, так что напиши, если что-то о Todoist устарело.',
+            'suits': [
+                ('Todoist подойдёт, если', [
+                    'работаешь не только на устройствах Apple, но и в Windows, Linux, Android или браузере;',
+                    'делишь проекты с другими людьми, поручаешь задачи и обсуждаешь их в комментариях;',
+                    'нужны автоматизации и MCP-сервер — в Pro.']),
+                ('Taskward подойдёт, если', [
+                    'ведёшь свои дела на iPhone и Mac и не хочешь никакого аккаунта;',
+                    'хочешь, чтобы задачи лежали в твоём iCloud, а не на серверах сервиса;',
+                    'нужна бесплатная версия без ограничений на списки, проекты и области.']),
+            ],
+            'rows': [
+                ('Цена', 'Бесплатно, навсегда. Pro — если нужно больше: $2.99 в месяц, $29.99 в год или $69.99 один раз',
+                 'Бесплатный план Beginner. Pro: $5 в месяц при оплате за год ($60) или $7 помесячно; в App Store '
+                 '$6.99 в месяц или $59.99 в год. Business: $8 за человека в месяц при оплате за год или $10 помесячно'),
+                ('Бесплатная версия', 'Все списки, проекты и области без ограничений',
+                 '5 личных проектов, 3 своих фильтра, 1 подключённый календарь, отчёты за 1 неделю'),
+                ('Платформы', 'iPhone и Mac',
+                 'iPhone, iPad, Mac, Windows, Linux, Android, Apple Watch, Wear OS, браузер; расширения для браузера и почты'),
+                ('Аккаунт', 'Не нужен вовсе',
+                 'Аккаунт Todoist: почта и пароль или вход через Google или Apple'),
+                ('Где хранятся задачи', 'На твоих устройствах и в твоём iCloud — мы их не видим',
+                 'На серверах Todoist в Amazon Web Services, зашифрованы при хранении'),
+                ('Даты словами', 'Прямо в задаче — «тренировка завтра в 9» — по-русски и по-английски; бесплатно',
+                 'В быстром добавлении, и повторы тоже — “every Monday”'),
+                ('Календарь', 'События рядом с задачами, читаются на устройстве и не копируются (Pro)',
+                 '1 подключённый календарь бесплатно, 3 в Pro; вид календаря — в Pro'),
+                ('Совместная работа', 'Списки только твои, в твоём iCloud',
+                 'Общие проекты, поручения, комментарии; до 5 человек в личном проекте бесплатно, '
+                 'командные пространства в Business'),
+            ],
+            'better': [
+                ('Везде', 'Приложения для Windows, Linux, Android и Wear OS, а также iPhone, iPad, Mac и '
+                 'Apple Watch, и веб-версия: задачи на любом компьютере.'),
+                ('Работа вместе', 'Общие проекты, поручения и комментарии, а в Business — командные '
+                 'пространства с ролями и правами.'),
+                ('Повторы словами', 'Пиши “every Monday” или “every! 3 hours” в быстром добавлении; “every!” '
+                 'считает от момента, когда задача сделана.'),
+                ('Автоматизации', 'В Pro — Todoist Automations (бета) и MCP-сервер, автоматические резервные '
+                 'копии и задачи из почты.'),
+            ],
+            'differs': [
+                ('Никакого аккаунта', 'Не нужно ни регистрироваться, ни входить. Задачи живут на твоих '
+                 'устройствах и в твоём iCloud — мы их не видим.'),
+                ('Бесплатная версия без ограничений на списки', 'Все списки, проекты и области без ограничений, '
+                 'дни и напоминания словами, чек-листы, заметки в Markdown, таймер фокуса и синхронизация iPhone '
+                 'и Mac через iCloud. Pro добавляет сроки, теги, календарь и остальное.'),
+                ('Сделан для дня одного человека', 'GTD внутри: Входящие, «Сегодня», «Планы», «В любое время» и '
+                 '«Когда-нибудь» — каждый бумажной карточкой на столе.'),
+                ('Планы от Claude', 'На Маке с Pro Claude и другие ИИ-ассистенты читают твои списки и '
+                 'записывают в них планы. <a href="{base}{pre}assistants/">Как это работает</a>.'),
+                ('Pro один раз, если хочешь', 'Кроме месяца и года, Pro можно купить один раз — $69.99 в '
+                 'американском App Store.'),
+            ],
+            'faq': [
+                ('Есть ли альтернатива Todoist без аккаунта?',
+                 'Taskward не нужен аккаунт: iPhone и Mac совпадают через твой собственный iCloud, который мы не '
+                 'видим. Todoist работает через аккаунт Todoist — на почту с паролем или через Google или Apple.'),
+                ('Taskward бесплатный?',
+                 'Да, навсегда: все списки, проекты и области без ограничений. Pro стоит $2.99 в месяц, $29.99 в '
+                 'год или $69.99 один раз в американском App Store. В бесплатном плане Todoist Beginner на '
+                 'декабрь 2026 — 5 личных проектов; Pro на его сайте — $5 в месяц при оплате за год или $7 помесячно.'),
+                ('Можно ли писать даты словами, как в Todoist?',
+                 'Да: напиши «тренировка завтра в 9» — день и напоминание поставятся сами, по-русски и '
+                 'по-английски, в бесплатной версии.'),
+                ('Работает ли Taskward в Windows или на Android?',
+                 'Taskward — список дел для iPhone и Mac. Если нужны Windows, Linux, Android или браузер, их '
+                 'покрывает Todoist.'),
+            ],
+            'note': 'Todoist — товарный знак Doist. Taskward не связан с Doist и не одобрен ею. Цены в долларах '
+                    'США, в других странах свои.',
+        },
+    },
+}
+
+
+def compare(lang, key):
+    """A page of Taskward beside another app: who each suits, a table, where each is better,
+    questions (as FAQPage JSON-LD too, in the same words), and the sources of the other's facts."""
+    t = T[lang]
+    w = CMP_WORDS[lang]
+    c = CMP[key]
+    p = c[lang]
+    name = c['name']
+    slug = f'{key}-alternative/'
+    depth = '../' if lang == 'en' else '../../'
+    home = depth if lang == 'en' else depth + 'ru/'
+    pre = 'ru/' if lang == 'ru' else ''
+    t2 = dict(t)
+    t2['other'] = (t['other'][0], (f'../../{slug}' if lang == 'ru' else f'../ru/{slug}'))
+    suits = ''.join(f'<h3>{h}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>' for h, xs in p['suits'])
+    rows = ''.join(f'<tr><td>{k}</td><td>{a}</td><td>{b}</td></tr>' for k, a, b in p['rows'])
+    table = (f'<div class="table"><table><thead><tr><th></th><th>{w["col"]}</th><th>{name}</th></tr></thead>'
+             f'<tbody>{rows}</tbody></table></div>')
+    better = ''.join(f'<h3>{h}</h3><p>{x}</p>' for h, x in p['better'])
+    differs = ''.join(f'<h3>{h}</h3><p>{x}</p>' for h, x in p['differs'])
+    faq = ''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in p['faq'])
+    sources = ''.join(f'<li><a href="{u}" rel="nofollow">{n}</a></li>' for n, u in c['sources'])
+    others = ''.join(f'<li><a href="{depth}{pre}{k}-alternative/">{CMP[k][lang]["h1"]}</a></li>'
+                     for k in CMP if k != key)
+    sections = [('suits', w['suits_h']), ('table', w['table_h']), ('better', w['better_h'].format(x=name)),
+                ('differs', w['differs_h']), ('faq', w['faq_h'])]
+    toc = ''.join(f'<li><a href="#{k}">{n}</a></li>' for k, n in sections)
+    ld = [app_ld(lang), faq_ld(p['faq'])]
+    page = head(lang, p['title'], p['desc'], slug, depth, ld) + f'''<body>
+{bar(t2, depth, lang, home)}
+<main class="wrap assist">
+<article class="paper doc assist-doc compare">
+<h1>{p['h1']}</h1>
+<p class="updated">{w['asof']}</p>
+<p>{p['lede']}</p>
+<nav class="toc" aria-label="{w['toc']}"><b>{w['toc']}</b><ol>{toc}</ol></nav>
+<h2 id="suits">{w['suits_h']}</h2>
+{suits}
+<h2 id="table">{w['table_h']}</h2>
+<p class="pencil">{w['asof']}.</p>
+{table}
+<h2 id="better">{w['better_h'].format(x=name)}</h2>
+{better}
+<h2 id="differs">{w['differs_h']}</h2>
+{differs}
+<h2 id="faq">{w['faq_h']}</h2>
+{faq}
+<h2 id="sources">{w['sources_h']}</h2>
+<ul>{sources}</ul>
+<p class="pencil">{p['note']}</p>
+<h2>{w['other_h']}</h2>
+<ul>{others}</ul>
+</article>
+<div class="closing-cta">{icon('knight', 'icon big')}<a class="button" href="{store(lang, key + '-alternative')}">{APPLE}{t['cta']}</a><p class="small">{w['cta_small']}</p></div>
+</main>
+{foot(t2, depth, lang)}
+</body>
+</html>
+'''
+    return page.replace('{base}', depth).replace('{pre}', pre)
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
@@ -1616,10 +2048,22 @@ for lang in ['en', 'ru']:
     write(pre / 'support/index.html', doc(lang, 'support', SUPPORT))
     write(pre / 'assistants/index.html', assistants(lang))
     write(pre / 'changelog/index.html', changelog(lang))
+    for key in CMP:
+        write(pre / f'{key}-alternative/index.html', compare(lang, key))
 write(SITE / '.nojekyll', '')
 write(SITE / '404.html', '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/taskward/"><title>Taskward</title>')
-write(SITE / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-      + ''.join(f'<url><loc>{URL}{p}</loc></url>' for p in ['', 'privacy/', 'support/', 'assistants/', 'changelog/', 'ru/', 'ru/privacy/', 'ru/support/', 'ru/assistants/', 'ru/changelog/'])
+# The sitemap, each page with its twin in the other language (hreflang), as the pages' heads have it.
+PATHS = ['', 'privacy/', 'support/', 'assistants/', 'changelog/'] + [f'{k}-alternative/' for k in CMP]
+
+
+def _alts(p):
+    return (f'<xhtml:link rel="alternate" hreflang="en" href="{URL}{p}"/>'
+            f'<xhtml:link rel="alternate" hreflang="ru" href="{URL}ru/{p}"/>'
+            f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL}{p}"/>')
+
+
+write(SITE / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+      + ''.join(f'<url><loc>{URL}{pre}{p}</loc>{_alts(p)}</url>' for pre in ['', 'ru/'] for p in PATHS)
       + '</urlset>\n')
 # llms.txt (llmstxt.org): the site in a few lines for AI assistants, from the pages' own words.
 # Not in the sitemap.
@@ -1634,6 +2078,8 @@ write(SITE / 'llms.txt', f'''# Taskward
 - [Taskward, in Russian]({URL}ru/): The same landing page in Russian.
 - [Assistants]({URL}assistants/): {a_en['desc']}
 - [What’s new]({URL}changelog/): {CL['en']['desc']}
+- [Things 3 alternative]({URL}things-alternative/): {CMP['things']['en']['desc']}
+- [Todoist alternative]({URL}todoist-alternative/): {CMP['todoist']['en']['desc']}
 - [Support]({URL}support/): Questions and answers, and how to write to the developer.
 - [Privacy policy]({URL}privacy/): What happens to what you write in Taskward: nothing you write reaches us.
 ''')
