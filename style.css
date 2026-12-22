@@ -77,7 +77,14 @@ a { color: inherit; }
 .top nav a { text-decoration: none; color: var(--on-desk-soft); }
 .top nav a:hover { color: var(--on-desk); }
 @media (max-width: 720px) { .top nav .hide-sm { display: none; } .top nav { gap: 14px; font-size: 15px; } }
-@media (max-width: 440px) { .news .fresh { display: none; } }
+@media (max-width: 440px) {
+  .news .fresh { display: none; }
+  /* A phone: the brand and the links share the bar without running into each other. */
+  .top { gap: 10px; }
+  .brand { font-size: 19px; gap: 8px; flex-shrink: 0; }
+  .brand img { width: 30px; height: 30px; border-radius: 9px; }
+  .top nav { gap: 10px; font-size: 14px; min-width: 0; }
+}
 
 .button {
   display: inline-flex; align-items: center; gap: 10px;
