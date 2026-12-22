@@ -127,16 +127,16 @@ T = {
         'tiles': [
             ('speak', 'voice', 'Write as you speak', 'Type “gym tomorrow at 9”, or say your whole day aloud {pro}', ''),
             ('claude', 'magic', 'Plans from Claude', 'Ask for a plan; it lands in your lists as projects and tasks.', 'Pro · Mac'),
-            ('day', 'time', 'Your day by the hour', 'Events and tasks on one clock, and the month on a card.', 'Pro'),
-            ('paper', 'cardFile', 'Lists on paper cards', 'Today in front, the rest in an oak holder. Many themes {pro}', ''),
+            ('day', 'time', 'Your day by the hour', 'Events and tasks on one clock; drag a task onto it for a time.', 'Pro'),
+            ('paper', 'cardFile', 'Lists on paper cards', 'Today in front, the cards you pick behind it. Many themes {pro}', ''),
             ('ticket', 'note', 'All in one task', 'Notes in Markdown, a checklist; a deadline and a reminder {pro}', ''),
-            ('signals', '', 'More than done', 'In progress, delegated, waiting: mark how a task stands. Every signal {pro}', ''),
+            ('signals', '', 'More than done', 'In progress, delegated, waiting, all gathered on one card. Every signal {pro}', ''),
             ('repeat', 'repeat', 'Repeating tasks', 'Every week, or the 2nd Tuesday {pro}: the next comes when one is done.', ''),
             ('find', 'search', 'Quick Find', 'Pull Today down, or ⌘F: lists, projects, tags, tasks.', ''),
             ('notes', 'notebook', 'Notes and a diary', 'Notes apart from tasks, and a diary that writes itself.', 'Pro'),
             ('focus', 'tomato', 'Focus timer', 'One tomato at a time for the task at hand, on the Lock Screen too.', ''),
             ('mac', 'backup', 'iPhone and Mac in step', 'Your own iCloud, no account. On a Mac, the day in the menu bar {pro}', ''),
-            ('widgets', 'paperDots', 'Widgets', 'Today, what’s next and the month on your Lock Screen, and Home Screen {pro}', ''),
+            ('widgets', 'paperDots', 'Widgets', 'Today as a card on your Home Screen {pro}; the week and what’s next on the Lock Screen.', ''),
         ],
         # The four told large, each beside a short film of the app in a phone.
         'voice_h': 'Or say your whole day',
@@ -152,15 +152,18 @@ T = {
         'claude_note': 'On a Mac with Pro, and on your iPhone a moment later through iCloud.',
         'claude_link': 'How to connect Claude',
         'day_h': 'Your day by the hour',
-        'day_say': 'Switch the calendar to Day: your events and the tasks with a time lie out by the '
-                   'clock, side by side where they overlap. The free time between them takes one line '
-                   'and says how long it really is, so the whole day fits one screen. The month puts a '
-                   'dot under each day for its events and tasks: tap a day to see it.',
+        'day_say': 'Open the calendar by the month or the week, and under it the day you tap, as a list '
+                   'or by the clock: events and tasks with a time side by side where they overlap, the '
+                   'free time between them one line that says how long it really is. Drag a task onto '
+                   'the clock and it has its time.',
         'day_note': 'Your calendars are read on the device, never copied. The calendar is part of Pro.',
         'paper_h': 'Every list, a paper card on your desk',
-        'paper_say': 'Today lies in front and you work right on it; Upcoming, Anytime and Someday '
-                     'stand behind it in an oak holder. Draw one out and it lies on the desk. Each list '
-                     'has its own paper and a word on what it’s for, so you always know where you are.',
+        'paper_say': 'Today lies in front and you work right on it; behind it, in an oak holder, stand '
+                     'the cards you pick: Upcoming, Anytime and Someday, or any three lists and projects, '
+                     'or a ready set. Draw one out and it lies on the desk. Pick the buttons on the bar '
+                     'along the foot, too, and their order.',
+        # The cards behind Today, as the Home Screen page lays them: (picture, caption).
+        'paper_shots': [('sets', 'Ready sets, drawn small'), ('holder', 'Inbox and Notes behind Today')],
         'yours_h': 'Make it yours',
         'yours_say': 'Light or dark, a palette for each, the desk under the cards, the ink you write in, '
                      'how a done task is struck through, smooth or toothy paper. Or open a list edge '
@@ -174,6 +177,27 @@ T = {
         'signals_h': 'Mark how a task stands, not just done',
         'signals_say': 'Hold a task’s circle: in progress, delegated, an appointment, waiting, a '
                        'question… Delegated and waiting fade to pencil, out of your way.',
+        'progress_h': 'Everything under way, on one card',
+        'progress_say': 'Every task with a signal gathers in In Progress: the main ones on top, the rest '
+                        'below, and how many days each signal has stood.',
+        'widget_h': 'Today as a card on your Home Screen',
+        'widget_say': 'The Card widget draws Today, the Inbox or Notes just as the app draws its card: '
+                      'ruled lines, signals, the small print. Medium, large and tall.',
+        # The desk's small touches, each with its pictures from What's new: (anchor, heading,
+        # words, [(picture, caption)], Pro's or not).
+        'craft_h': 'A desk that lives through your day',
+        'craft_say': 'Nothing to set: the light follows the clock, the pen presses, the eraser rubs out.',
+        'craft': [
+            ('light', 'Light by the hour', 'Low sun from the left in the morning, warm light from the '
+             'right in the evening, a lamp at night. A card’s cut edge catches it.',
+             [('light_morning', 'Morning'), ('light_evening', 'Evening')], False),
+            ('pen', 'The pen presses', 'Check a task off and the stroke is heavier where the pen '
+             'touched down, as ink is on paper.', [('pen', None)], False),
+            ('erased', 'Rubbed out, not just gone', 'Delete a task and an eraser rubs it off on its way '
+             'to the Trash. Undo brings it back.', [('erased', None)], False),
+            ('birthday', 'Birthdays, with confetti', 'A birthday from your calendar sits in Today on a '
+             'sunflower patch, sprinkled with confetti.', [('birthday', None)], True),
+        ],
         'find_h': 'Find anything in a keystroke',
         'find_say': 'Pull Today down on your phone, or press ⌘F on a Mac: lists, projects, tags and '
                     'tasks by their names. One more tap looks in notes and checklists too.',
@@ -186,8 +210,8 @@ T = {
              'on a schedule. The next one comes as you check this one off.'),
             ('focus', 'tomato', 'A focus timer', 'Wind the knob and work one tomato at a time, a break '
              'between. It runs on the Lock Screen and rings at the end.'),
-            ('widgets', 'paperDots', 'Your day at a glance', 'Today, what’s next, the week and the month '
-             'on your Home Screen; on the Lock Screen too, with New Task a tap away.'),
+            ('morning', 'lightTheme', 'A plan each morning', 'A notification as the day starts: how many '
+             'tasks Today holds and the first three. Turn it on under Reminders.'),
             ('gtd', 'knight', 'Getting Things Done, built in', 'Inbox, Today, Upcoming, Anytime and '
              'Someday are the method’s steps. On first launch a little knight shows you how.'),
         ],
@@ -204,8 +228,8 @@ T = {
         'free_h': 'Free, for good',
         'free': ['Every list, and projects and areas without limit', 'Days and reminders written as you’d say them — “tomorrow at 9”',
                  'Checklists, and notes in Markdown on any task', 'Processing the Inbox, the Logbook, the Trash',
-                 'Quick Find', 'Plain repeats', 'Four signals', 'The focus timer',
-                 'iCloud sync between iPhone and Mac', 'Lock Screen widgets and New Task',
+                 'Quick Find', 'Plain repeats', 'Four signals, and In Progress', 'The focus timer',
+                 'The morning plan', 'iCloud sync between iPhone and Mac', 'Lock Screen widgets and New Task',
                  'Light or dark, the inks, the font, the text size'],
         'procol_h': 'Pro',
         'pro': ['Deadlines, and reminders set by hand', 'Tags, and lists filtered by them',
@@ -315,16 +339,16 @@ T = {
         'tiles': [
             ('speak', 'voice', 'Пиши, как говоришь', '«Тренировка завтра в 9» — или надиктуй весь день голосом {pro}', ''),
             ('claude', 'magic', 'Планы от Claude', 'Попроси план — он ляжет в списки проектами и задачами.', 'Pro · Mac'),
-            ('day', 'time', 'День по часам', 'События и задачи на одних часах и месяц на карточке.', 'Pro'),
-            ('paper', 'cardFile', 'Списки на бумаге', '«Сегодня» впереди, остальные в дубовой подставке. Много тем {pro}', ''),
+            ('day', 'time', 'День по часам', 'События и задачи на одних часах; перетащи задачу — и у неё есть время.', 'Pro'),
+            ('paper', 'cardFile', 'Списки на бумаге', '«Сегодня» впереди, за ним — карточки на выбор. Много тем {pro}', ''),
             ('ticket', 'note', 'Всё в одной задаче', 'Заметки в Markdown, чек-лист; срок и напоминание {pro}', ''),
-            ('signals', '', 'Не только «сделано»', 'В работе, поручено, жду ответа: отметь, как идёт дело. Все сигналы {pro}', ''),
+            ('signals', '', 'Не только «сделано»', 'В работе, поручено, жду ответа — и всё это на одной карточке. Все сигналы {pro}', ''),
             ('repeat', 'repeat', 'Повторы', 'Каждую неделю или во второй вторник {pro}: следующая придёт сама.', ''),
             ('find', 'search', 'Быстрый поиск', 'Потяни «Сегодня» вниз или ⌘F: списки, проекты, теги, задачи.', ''),
             ('notes', 'notebook', 'Заметки и дневник', 'Заметки отдельно от задач и дневник, который пишется сам.', 'Pro'),
             ('focus', 'tomato', 'Таймер фокуса', 'Помидор за помидором для одной задачи, и на экране блокировки.', ''),
             ('mac', 'backup', 'iPhone и Mac заодно', 'Твой iCloud, без аккаунта. На Маке — день в строке меню {pro}', ''),
-            ('widgets', 'paperDots', 'Виджеты', '«Сегодня», ближайшее дело и месяц на экране блокировки и на «Домой» {pro}', ''),
+            ('widgets', 'paperDots', 'Виджеты', '«Сегодня» карточкой на экране «Домой» {pro}; неделя и ближайшее — на экране блокировки.', ''),
         ],
         'voice_h': 'Или надиктуй весь день',
         'voice_say': 'Нажми микрофон рядом с плюсом в «Сегодня» и просто говори: «позвонить в банк в '
@@ -339,15 +363,17 @@ T = {
         'claude_note': 'На Маке с Pro, а через миг и на iPhone — через iCloud.',
         'claude_link': 'Как подключить Claude',
         'day_h': 'День по часам',
-        'day_say': 'Переключи календарь на «День»: события и задачи со временем разложатся по часам, '
-                   'пересекающиеся — рядом. Свободное время между ними занимает одну строку и говорит, '
-                   'сколько его на самом деле, так что весь день помещается на экран. В месяце под '
-                   'каждым днём точки за события и задачи — нажми на день, чтобы его увидеть.',
+        'day_say': 'Открой календарь месяцем или неделей, а под ним — выбранный день, списком или по '
+                   'часам: события и задачи со временем, пересекающиеся — рядом, а свободное время между '
+                   'ними — одна строка, которая говорит, сколько его на самом деле. Перетащи задачу на '
+                   'часы — и у неё есть время.',
         'day_note': 'Календари читаются на устройстве и никуда не копируются. Календарь входит в Pro.',
         'paper_h': 'Каждый список — бумажная карточка на столе',
-        'paper_say': '«Сегодня» лежит впереди, и работаешь прямо на нём; «Планы», «В любое время» и '
-                     '«Когда-нибудь» стоят за ним в дубовой подставке. Вытяни любую — и она ляжет на '
-                     'стол. У каждого списка своя бумага и подсказка, зачем он, так что всегда видно, где ты.',
+        'paper_say': '«Сегодня» лежит впереди, и работаешь прямо на нём; за ним в дубовой подставке '
+                     'стоят карточки, которые выберешь ты: «Планы», «В любое время» и «Когда-нибудь», '
+                     'любые три списка и проекта или готовый набор. Вытяни любую — и она ляжет на стол. '
+                     'И кнопки на нижней панели тоже твои: какие и в каком порядке.',
+        'paper_shots': [('sets', 'Готовые наборы в миниатюре'), ('holder', '«Входящие» и «Заметки» за «Сегодня»')],
         'yours_h': 'Сделай своим',
         'yours_say': 'Светлая или тёмная тема и палитра для каждой, стол под карточками, цвет чернил, '
                      'как зачёркивается сделанное, гладкая или фактурная бумага. Или открой список во '
@@ -360,6 +386,25 @@ T = {
         'signals_h': 'Отмечай, как идёт дело, а не только «сделано»',
         'signals_say': 'Зажми кружок задачи: в работе, поручено, встреча, жду ответа, вопрос… '
                        'Поручённое и ожидание уходят в карандаш, чтобы не мешать.',
+        'progress_h': 'Всё, что в работе, — на одной карточке',
+        'progress_say': 'Все задачи с сигналом собираются в «В работе»: главное сверху, остальное ниже, '
+                        'и видно, сколько дней стоит каждый сигнал.',
+        'widget_h': '«Сегодня» карточкой на экране «Домой»',
+        'widget_say': 'Виджет-карточка рисует «Сегодня», «Входящие» или «Заметки» так же, как приложение: '
+                      'линейки, сигналы, мелкий шрифт. Средний, большой и высокий.',
+        'craft_h': 'Стол, который живёт твоим днём',
+        'craft_say': 'Ничего не нужно настраивать: свет идёт за часами, перо давит, ластик стирает.',
+        'craft': [
+            ('light', 'Свет по времени суток', 'Утром низкое солнце слева, вечером тёплый свет справа, '
+             'ночью — лампа. Срез карточки ловит этот свет.',
+             [('light_morning', 'Утро'), ('light_evening', 'Вечер')], False),
+            ('pen', 'Перо с нажимом', 'Отметишь задачу — и штрих гуще там, где перо коснулось бумаги, '
+             'как чернила на настоящей.', [('pen', None)], False),
+            ('erased', 'Не исчезла, а стёрта', 'Удалишь задачу — её сотрёт ластик по дороге в Корзину. '
+             '«Отменить» вернёт.', [('erased', None)], False),
+            ('birthday', 'Дни рождения с конфетти', 'День рождения из календаря лежит в «Сегодня» на '
+             'солнечно-жёлтой подложке, с конфетти.', [('birthday', None)], True),
+        ],
         'find_h': 'Найти что угодно за секунду',
         'find_say': 'Потяни «Сегодня» вниз на телефоне или нажми ⌘F на Маке: списки, проекты, теги и '
                     'задачи по названию. Ещё одно касание — и поиск заглянет в заметки и чек-листы.',
@@ -372,8 +417,8 @@ T = {
              'выполнения или по расписанию. Следующая появится, как только отметишь эту.'),
             ('focus', 'tomato', 'Таймер фокуса', 'Поверни ручку и работай помидор за помидором, с '
              'перерывами. Таймер идёт и на экране блокировки и звенит в конце.'),
-            ('widgets', 'paperDots', 'День одним взглядом', '«Сегодня», ближайшее дело, неделя и месяц на '
-             'экране «Домой»; и на экране блокировки — с новой задачей в одно касание.'),
+            ('morning', 'lightTheme', 'План с утра', 'Уведомление в начале дня: сколько задач в «Сегодня» '
+             'и первые три. Включается в разделе «Напоминания».'),
             ('gtd', 'knight', 'GTD внутри', 'Входящие, «Сегодня», «Планы», «В любое время» и '
              '«Когда-нибудь» — шаги метода. При первом запуске маленький рыцарь покажет, как ими пользоваться.'),
         ],
@@ -389,8 +434,8 @@ T = {
         'free_h': 'Бесплатно, навсегда',
         'free': ['Все списки, проекты и области без ограничений', 'Дни и напоминания словами — «завтра в 9»',
                  'Чек-листы и заметки в Markdown в любой задаче', 'Разбор входящих, журнал и корзина',
-                 'Быстрый поиск', 'Простые повторы', 'Четыре сигнала', 'Таймер фокуса',
-                 'Синхронизация iPhone и Mac через iCloud', 'Виджеты экрана блокировки и «Новая задача»',
+                 'Быстрый поиск', 'Простые повторы', 'Четыре сигнала и «В работе»', 'Таймер фокуса',
+                 'Утренний план', 'Синхронизация iPhone и Mac через iCloud', 'Виджеты экрана блокировки и «Новая задача»',
                  'Светлая или тёмная тема, чернила, шрифт, размер текста'],
         'procol_h': 'Pro',
         'pro': ['Сроки и напоминания, поставленные вручную', 'Теги и списки, отфильтрованные по ним',
@@ -598,6 +643,33 @@ def vphone(lang, clip):
             f'<div class="glass"></div></div></div>')
 
 
+def fresh(lang):
+    """The newest version, a line over the hero's words, to What's new: new in one out, coming
+    in one still on review."""
+    r = _R[0]
+    out = r['when'] is not None
+    said = {'en': ('New in', 'Coming in'), 'ru': ('Новое в', 'Скоро в')}[lang][0 if out else 1]
+    return (f'<a class="fresh-line" href="{{base}}{"ru/" if lang == "ru" else ""}changelog/">'
+            f'<span class="v">{said} {r["v"]}</span><span class="what">{r["line"][lang]}</span></a>')
+
+
+def pics(lang, shown, cls='', alt=''):
+    """Pieces of the app's screen, the same What's new shows (img/news, cut from real renders by
+    the app's tool/shots/site_news_test.dart), found by name in whichever version has them."""
+    from PIL import Image
+    where = {name: r['v'] for r in _R for ch in r['changes'] if len(ch) > 4
+             for name, _ in ch[4]['shots']}
+    figs = []
+    for name, cap in shown:
+        src = f'img/news/{lang}-{where[name]}-{name}.webp'
+        w, h = Image.open(SITE / src).size
+        figs.append(f'<figure><img src="{{base}}{src}" width="{w}" height="{h}" loading="lazy" '
+                    f'decoding="async" alt="{cap or alt}">'
+                    + (f'<figcaption>{cap}</figcaption>' if cap else '') + '</figure>')
+    many = ' pairs' if len(figs) > 1 else ''
+    return f'<div class="pics{many}{cls}">' + ''.join(figs) + '</div>'
+
+
 def landing(lang):
     t = T[lang]
     base = '' if lang == 'en' else '../'
@@ -663,6 +735,10 @@ def landing(lang):
     pro = ''.join(f'<li>{icon("check")}<span>{x}</span></li>' for x in t['pro'])
     prices = ''.join(f'<li><span>{name}</span><b>{price}</b><i>{per}</i></li>' for name, price, per in t['prices'])
     dd = t['day_demo']
+    crafts = ''.join(
+        f'<article class="card2" id="{anchor}"><h3>{name}{" <i class=pro>Pro</i>" if pro else ""}</h3>'
+        f'<p>{say}</p>{pics(lang, shown, alt=name)}</article>'
+        for anchor, name, say, shown, pro in t['craft'])
 
     def plan_row(r):
         kind = r[0]
@@ -710,6 +786,7 @@ def landing(lang):
 <section class="hero"><div class="wrap hero-in">
 <div class="hero-words">
 <img class="hero-icon" src="{base}img/icon.png" alt="Taskward" width="112" height="112">
+{fresh(lang)}
 <h1 class="written">{''.join(f'<span class="pen" style="--i:{i}">{line}</span>' for i, line in enumerate(t['h1'].split('<br>'))).replace('<u>', '<span class="under">').replace('</u>', UNDER + '</span>')}</h1>
 <p class="lede"><b>{t['lede'][0]}</b> {t['lede'][1]}</p>
 {buttons(lang, 'top')}
@@ -785,11 +862,19 @@ def landing(lang):
 
 <article class="feature hl flip" id="paper">
 <div class="say"><h2>{t['paper_h']}</h2><p>{t['paper_say']}</p>
+{pics(lang, t['paper_shots'], ' paper-pics')}
 <h3>{t['yours_h']}</h3><p>{t['yours_say']}</p></div>
 {vphone(lang, 'paper')}
 <div class="hl-demo"><div class="deck">{lists}</div></div>
 </article>
 
+</div></section>
+
+<section class="part craft"><div class="wrap">
+<h2 class="part-h">{t['craft_h']}</h2><p class="part-say">{t['craft_say']}</p>
+<div class="grid2">
+{crafts}
+</div>
 </div></section>
 
 <section class="part" id="real"><div class="wrap">
@@ -830,6 +915,16 @@ def landing(lang):
 <h3>{t['signals_h']}</h3><p>{t['signals_say']}</p>
 <div class="taped"><span class="tape"></span><p class="note-title">{t['signals_note'][0]}</p>
 <p class="complete">{sig('done')}{t['signals_note'][1]}</p><ul class="sigs">{signals}</ul><p class="more">{t['signals_note'][2]}</p></div>
+</article>
+
+<article class="card2" id="progress">
+<h3>{t['progress_h']}</h3><p>{t['progress_say']}</p>
+{pics(lang, [('progress', None)], ' narrow', t['progress_h'])}
+</article>
+
+<article class="card2" id="widgets">
+<h3>{t['widget_h']} <i class=pro>Pro</i></h3><p>{t['widget_say']}</p>
+{pics(lang, [('widget_today', None)], ' narrow', t['widget_h'])}
 </article>
 
 </div>
