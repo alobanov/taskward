@@ -31,6 +31,8 @@ T = {
                  'work your day from one card.'),
         'small': 'No account · no ads · kept in your own iCloud',
         'cta': 'Download on the App Store',
+        'cta_iphone': 'Download for iPhone',
+        'cta_mac': 'Download for Mac',
         'upcoming': 'Upcoming',
         'check': 'Check off',
         # Each list's card with the hint the app shows under its head (list_hint in the app's
@@ -230,6 +232,8 @@ T = {
                  'и веди весь день с одной карточки.'),
         'small': 'Без аккаунта · без рекламы · в твоём iCloud',
         'cta': 'Загрузить в App Store',
+        'cta_iphone': 'Скачать для iPhone',
+        'cta_mac': 'Скачать для Mac',
         'upcoming': 'Планы',
         'check': 'Отметить',
         'hints': [
@@ -569,8 +573,17 @@ STORE = 'https://apps.apple.com/app/id6825748644'
 
 
 # The same, tagged so App Store Connect counts the site's downloads (Acquisition → Campaigns).
-def store(lang, where):
-    return f'https://apps.apple.com/app/apple-store/id6825748644?pt=129545407&amp;ct=taskward_{where}_{lang}&amp;mt=8'
+def store(lang, where, mac=False):
+    # mt=8 opens the iPhone's page, mt=12 the Mac's; the Mac's campaign marked apart.
+    return (f'https://apps.apple.com/app/apple-store/id6825748644?pt=129545407'
+            f'&amp;ct=taskward_{where}_{lang}{"_mac" if mac else ""}&amp;mt={12 if mac else 8}')
+
+def buttons(lang, where):
+    """The two App Store buttons, the iPhone's and the Mac's, side by side."""
+    t = T[lang]
+    return (f'<div class="buttons"><a class="button" href="{store(lang, where)}">{APPLE}{t["cta_iphone"]}</a>'
+            f'<a class="button" href="{store(lang, where, mac=True)}">{APPLE}{t["cta_mac"]}</a></div>')
+
 
 APPLE = ('<svg class="icon" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.07 10.63c-.02-2.33 1.9-3.45 1.99-3.51-1.08-1.58-2.77-1.8-3.37-1.82-1.43-.15-2.8.84-3.53.84-.73 0-1.85-.82-3.05-.8-1.57.03-3.02.92-3.83 2.33-1.63 2.83-.42 7.02 1.17 9.32.78 1.12 1.71 2.38 2.93 2.34 1.18-.05 1.62-.76 3.05-.76 1.42 0 1.82.76 3.06.74 1.27-.03 2.07-1.14 2.84-2.27.9-1.31 1.27-2.58 1.29-2.64-.03-.01-2.47-.95-2.49-3.77zM11.77 3.79c.65-.79 1.09-1.88.97-2.97-.94.04-2.07.62-2.74 1.41-.6.7-1.13 1.81-.99 2.88 1.05.08 2.11-.53 2.76-1.32z"/></svg>')
 
@@ -698,7 +711,7 @@ def landing(lang):
 <img class="hero-icon" src="{base}img/icon.png" alt="Taskward" width="112" height="112">
 <h1 class="written">{''.join(f'<span class="pen" style="--i:{i}">{line}</span>' for i, line in enumerate(t['h1'].split('<br>'))).replace('<u>', '<span class="under">').replace('</u>', UNDER + '</span>')}</h1>
 <p class="lede"><b>{t['lede'][0]}</b> {t['lede'][1]}</p>
-<a class="button" href="{store(lang, 'top')}">{APPLE}{t['cta']}</a>
+{buttons(lang, 'top')}
 <p class="small">{t['small']}</p>
 </div>
 <div class="scene" aria-hidden="true">
@@ -847,7 +860,7 @@ def landing(lang):
 <div class="paper kept">
 <h3>{icon('lock')}{t['kept_h']}</h3><ul>{kept}</ul><p><a href="{base}{pre}privacy/">{t['kept_link']}</a></p>
 </div>
-<div class="closing-cta">{icon('knight', 'icon big')}<a class="button" href="{store(lang, 'bottom')}">{APPLE}{t['cta']}</a><p class="small">{t['small']}</p></div>
+<div class="closing-cta">{icon('knight', 'icon big')}{buttons(lang, 'bottom')}<p class="small">{t['small']}</p></div>
 </div>
 </div></section>
 
@@ -2027,7 +2040,7 @@ def compare(lang, key):
 <h2>{w['other_h']}</h2>
 <ul>{others}</ul>
 </article>
-<div class="closing-cta">{icon('knight', 'icon big')}<a class="button" href="{store(lang, key + '-alternative')}">{APPLE}{t['cta']}</a><p class="small">{w['cta_small']}</p></div>
+<div class="closing-cta">{icon('knight', 'icon big')}{buttons(lang, key + '-alternative')}<p class="small">{w['cta_small']}</p></div>
 </main>
 {foot(t2, depth, lang)}
 </body>

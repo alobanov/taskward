@@ -89,6 +89,8 @@ a { color: inherit; }
 }
 .button:active { transform: scale(0.97); }
 .button .icon { width: 20px; height: 20px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.closing-cta .buttons { justify-content: center; }
 
 /* The first screen: the words on the desk, and the real app beside them — three of the
    store's pictures fanned out like cards laid on it. */
