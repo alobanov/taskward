@@ -13,8 +13,62 @@ is called under it, or None), cut out by the app's tool/shots/site_news_test.dar
 
 # Mark colours, the lists' own in the app (list_hint's markers).
 BLUE, RED, GREEN, ORANGE, VIOLET, YELLOW = '#4AA8F0', '#FF6B5E', '#3FB27F', '#FFA23A', '#7E68CF', '#E7B92F'
+PINK = '#F06FB3'
 
 RELEASES = [
+    {
+        'v': '1.0.11', 'when': None, 'on': ['iphone', 'mac'],
+        'line': {'en': 'Cards behind Today your way, a Card widget, and a desk lit by the hour.', 'ru': 'Свои карточки за «Сегодня», виджет-карточка и стол, освещённый по времени суток.'},
+        'changes': [
+            ('cardFile', ORANGE, [],
+             {'en': ('Cards behind Today', 'Pick up to three lists and projects to stand behind Today, or take a ready set. Each set is drawn small, as home will look.'), 'ru': ('Карточки за «Сегодня»', 'Выберите до трёх списков и проектов, которые стоят за «Сегодня», или возьмите готовый набор. Каждый нарисован в миниатюре — так будет выглядеть главная.')},
+             {'shots': [('sets', None), ('holder', None)]}),
+            ('list', BLUE, [],
+             {'en': ('Card widget', 'Today, the Inbox or Notes on your iPhone’s Home Screen, drawn as the app draws its card. Medium, large, and the new tall size.'), 'ru': ('Виджет-карточка', '«Сегодня», «Входящие» или «Заметки» на экране «Домой» — такой же карточкой, как в приложении. Средний, большой и новый высокий размер.')},
+             {'shots': [('widget_today', None), ('widget_inbox', None)]}),
+            ('lightTheme', YELLOW, [],
+             {'en': ('Light by the hour', 'The desk is lit as your day goes: low sun from the left in the morning, warm light from the right in the evening, a lamp at night. A card’s cut edge catches it, and the pen presses harder where it touches down.'), 'ru': ('Свет по времени суток', 'Стол освещён, как идёт ваш день: утром низкое солнце слева, вечером тёплый свет справа, ночью — лампа. Срез карточки ловит этот свет, а перо давит сильнее там, где касается бумаги.')},
+             {'shots': [('light_morning', {'en': 'Morning', 'ru': 'Утро'}), ('light_evening', {'en': 'Evening', 'ru': 'Вечер'}), ('pen', {'en': 'The pen pressed', 'ru': 'Нажим пера'})]}),
+            ('love', PINK, [],
+             {'en': ('Birthdays in Today', 'A birthday among Today’s events sits on a sunflower patch, with confetti.'), 'ru': ('Дни рождения в «Сегодня»', 'День рождения среди событий «Сегодня» лежит на солнечно-жёлтой подложке, с конфетти.')},
+             {'shots': [('birthday', None)], 'narrow': True}),
+            ('eraser', VIOLET, [],
+             {'en': ('Rubbed out', 'A task you delete is rubbed out by an eraser on its way to the Trash.'), 'ru': ('Стёрто ластиком', 'Удалённую задачу стирает ластик, пока она уходит в Корзину.')},
+             {'shots': [('erased', None)], 'narrow': True}),
+        ],
+        'rest': [
+            ('better', [], {'en': 'In Progress is pink now: red stays for what’s due.', 'ru': '«В работе» теперь розовый: красный остался для сроков.'}),
+            ('better', [], {'en': 'The calendar button on the home bar shows today’s date.', 'ru': 'Кнопка календаря на нижней панели показывает сегодняшнее число.'}),
+            ('better', [], {'en': 'Selecting a task right on home moves smoothly.', 'ru': 'Выделение задачи прямо на главной теперь плавное.'}),
+            ('fixed', [], {'en': 'The Lock Screen week widget: its numbers no longer run together.', 'ru': 'Виджет недели на экране блокировки: цифры больше не слипаются.'}),
+            ('better', ['mac'], {'en': 'Larger marks in the sidebar.', 'ru': 'Значки в боковой панели крупнее.'}),
+            ('fixed', [], {'en': 'Steadier sync: Sync Now tries again after a passing error and says how it went.', 'ru': 'Синхронизация надёжнее: «Синхронизировать» повторяет попытку после случайной ошибки и говорит, чем всё кончилось.'}),
+        ],
+    },
+    {
+        'v': '1.0.10', 'when': (2026, 12, 14), 'on': ['iphone', 'mac'],
+        'line': {'en': 'In Progress, a home bar of your own, and a calendar by the clock.', 'ru': 'Раздел «В работе», своя нижняя панель и календарь по часам.'},
+        'changes': [
+            ('progress', GREEN, [],
+             {'en': ('In Progress', 'Every task with a signal in one place: the main ones on top, the rest below, and how many days each signal has stood. Thanks to Travis for the idea!'), 'ru': ('В работе', 'Все задачи с сигналом в одном месте: главное сверху, остальное ниже, и видно, сколько дней стоит каждый сигнал. Спасибо Трэвису за идею!')},
+             {'shots': [('progress', None)], 'narrow': True}),
+            ('sliders', ORANGE, [],
+             {'en': ('Your own home bar', 'Pick what stands on home’s bar and drag it into the order you like. The rest waits under the three dots.'), 'ru': ('Своя нижняя панель', 'Выберите, что стоит на нижней панели, и перетащите в удобном порядке. Остальное ждёт под тремя точками.')},
+             {'shots': [('home_bar', None)], 'narrow': True}),
+            ('time', BLUE, [],
+             {'en': ('Calendar by the clock', 'Under a month or a week, see the day as a list or a timeline. Drag a task onto the timeline to give it a time.'), 'ru': ('Календарь по часам', 'Под месяцем или неделей день можно смотреть списком или таймлайном. Перетащите задачу на таймлайн — и у неё появится время.')},
+             {'shots': [('calendar_clock', None)], 'narrow': True}),
+            ('reminder', VIOLET, [],
+             {'en': ('Morning plan', 'Each morning, a notification with how many tasks today holds and the first three. Turn it on in Settings, under Reminders.'), 'ru': ('Утренний план', 'Каждое утро — уведомление: сколько задач на сегодня и первые три. Включается в Настройках, в разделе «Напоминания».')},
+             {'shots': [('morning', None)], 'narrow': True}),
+        ],
+        'rest': [
+            ('better', [], {'en': 'Settings in groups, with a short line under each one saying what it does.', 'ru': 'Настройки разбиты на группы, под каждой строкой — пара слов о том, что она делает.'}),
+            ('new', [], {'en': 'Share an Idea in Settings: a letter straight to the developer.', 'ru': '«Поделиться идеей» в Настройках — письмо прямо разработчику.'}),
+            ('new', ['mac'], {'en': 'Right-click a task to give it a signal.', 'ru': 'Правый клик по задаче — пункт «Сигнал».'}),
+            ('fixed', [], {'en': 'Fixes for rare crashes.', 'ru': 'Исправлены редкие вылеты.'}),
+        ],
+    },
     {
         'v': '1.0.9', 'when': (2026, 12, 8), 'on': ['iphone', 'mac'],
         'line': {'en': 'New fonts, links at a glance, and new looks for the home bar.',

@@ -410,9 +410,10 @@ T = {
 
 
 NEWS = {'en': 'What’s new', 'ru': 'Что нового'}
-# The newest version, by What's new in the bar: the app kept up, shown on every page.
+# The newest version out, by What's new in the bar: the app kept up, shown on every page. One
+# still on review ('when' None) is on What's new's page, not here.
 from releases import RELEASES as _R
-LATEST = _R[0]['v']
+LATEST = next(r['v'] for r in _R if r['when'] is not None)
 
 
 def icon(name, cls='icon'):
