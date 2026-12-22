@@ -818,11 +818,11 @@ footer .badge img { display: block; }
   .change h3 { margin-top: 3px; font-size: 19px; }
   .changelog .change p, .changelog .rest li { font-size: 16px; }
   .changelog h3.more { font-size: 18px; }
-  /* Under the mark and the words alike, edge to edge of the paper's padding; a pair one over
-     the other, each as wide as the page lets it be read. */
-  .shots { grid-column: 1 / -1; margin-top: 14px; }
+  /* Under the words, in line with them, a modest piece of screen rather than the page's whole
+     width; a pair one over the other, each as small. */
+  .shots { margin-top: 12px; gap: 14px; max-width: 280px; }
   .shots.pairs { grid-template-columns: minmax(0, 1fr); }
-  .shots.narrow { max-width: none; }
+  .shots.narrow { max-width: 260px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rig, .float, .knight, .scene::before, .find .caret { animation: none; }
