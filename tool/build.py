@@ -1575,6 +1575,24 @@ def _marks(lang, marks):
     return ''.join(f' <span class="mark-{m}">{CL[lang][m]}</span>' for m in marks)
 
 
+def _shots(lang, v, heading, shown):
+    """A change's pictures under its words: pieces of the app's screen, each at its own size
+    (so the page does not jump as they load), named by the change and what each shows."""
+    from PIL import Image
+    figs = []
+    for name, cap in shown['shots']:
+        src = f'img/news/{lang}-{v}-{name}.webp'
+        w, h = Image.open(SITE / src).size
+        said = cap[lang] if cap else None
+        alt = f'{heading} — {said}' if said else heading
+        figs.append(f'<figure><img src="{{base}}{src}" width="{w}" height="{h}" loading="lazy" '
+                    f'decoding="async" alt="{alt}">'
+                    + (f'<figcaption>{said}</figcaption>' if said else '') + '</figure>')
+    narrow = ' narrow' if shown.get('narrow') else ''
+    many = ' pairs' if len(figs) > 1 else ''
+    return f'<div class="shots{narrow}{many}">' + ''.join(figs) + '</div>'
+
+
 def changelog(lang):
     from releases import RELEASES
     t = T[lang]
@@ -1591,11 +1609,12 @@ def changelog(lang):
                  f'<header class="rel-head"><h2>{v}</h2><span class="when{soon}">{_when(lang, r["when"])}</span>'
                  f'<span class="on">{on}</span></header>',
                  f'<p class="tagline">{r["line"][lang]}</p>']
-        for mark, colour, marks, words in r['changes']:
+        for mark, colour, marks, words, *shown in r['changes']:
             h, p = words[lang]
             p = p.replace('{assistants}', assistants)
             parts.append(f'<div class="change"><span class="spot" style="--c:{colour}">{icon(mark)}</span>'
-                         f'<div><h3>{h}{_marks(lang, marks)}</h3><p>{p}</p></div></div>')
+                         f'<div><h3>{h}{_marks(lang, marks)}</h3><p>{p}</p></div>'
+                         f'{_shots(lang, v, h, shown[0]) if shown else ""}</div>')
         if r.get('first'):
             parts.append(f'<h3 class="more">{c["first"]}</h3><ul class="rest plain">'
                          + ''.join(f'<li>{x}</li>' for x in r['first'][lang]) + '</ul>')

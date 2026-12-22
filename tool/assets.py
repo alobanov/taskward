@@ -1,17 +1,44 @@
 """Lays the site's pictures in from the app's repository: the paper's tooth, the oak, the
-app's icon, the hand-drawn icons as one sprite, and the store's screenshots, small."""
-import re, sys
+app's icon, the hand-drawn icons as one sprite, and the store's screenshots, small.
+
+`python3 tool/assets.py news` lays in only What's New's pictures: the pieces of the app's screen
+`tool/shots/site_news_test.dart` cuts out (build/site_news/{en,ru}), as img/news/{lang}-{v}-{name}.webp
+for the version they show. NEWS=<folder> reads them from elsewhere — a worktree of the app's.
+"""
+import os, re, sys
 from pathlib import Path
 from PIL import Image
 
 APP = Path.home() / 'Development/polk'
 IMG = Path(__file__).resolve().parent.parent / 'img'
+NEWS = Path(os.environ.get('NEWS', APP / 'build/site_news'))
 
 def webp(src, dst, width=None, quality=82):
     im = Image.open(src)
     if width and im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     im.save(IMG / dst, 'WEBP', quality=quality, method=6)
+
+def news():
+    """Every picture a change in releases.py names, in both languages, 900 wide: twice the
+    widest it is shown at on a wide page, near three times on a phone's."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from releases import RELEASES
+    (IMG / 'news').mkdir(exist_ok=True)
+    count = 0
+    for r in RELEASES:
+        for change in r['changes']:
+            if len(change) < 5:
+                continue
+            for name, _ in change[4]['shots']:
+                for lang in ['en', 'ru']:
+                    webp(NEWS / lang / f'{name}.png', f'news/{lang}-{r["v"]}-{name}.webp', 900, 85)
+                    count += 1
+    print('ok', count, 'pictures')
+
+if sys.argv[1:] == ['news']:
+    news()
+    sys.exit()
 
 webp(APP / 'assets/textures/paper_light.png', 'grain.webp', 384, 70)
 webp(APP / 'assets/textures/paper_dark.png', 'grain-dark.webp', 384, 70)
@@ -42,4 +69,5 @@ for n in names:
     symbols.append(f'<symbol id="{n}" viewBox="{box}" {filled} stroke="currentColor" '
                    f'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{body}</symbol>')
 (IMG / 'icons.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg">' + ''.join(symbols) + '</svg>')
+news()
 print('ok', len(list(IMG.iterdir())), 'files')

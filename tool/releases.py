@@ -5,6 +5,10 @@ A version: its number; when it came out — a day, a month, or None while it is 
 platforms; a line of what it is about; its two or three changes that matter, each with a mark
 from the icons' sprite and a colour, as the app marks its lists; and the rest, each labelled
 new, better or fixed. 'mac' marks what is the Mac's alone, 'pro' what is Pro's.
+
+A change may end on its pictures: pieces of the app's screen (`shots`, each a name and what it
+is called under it, or None), cut out by the app's tool/shots/site_news_test.dart and laid in by
+`python3 tool/assets.py news`; `narrow` for one standing up, shown at a phone's width.
 """
 
 # Mark colours, the lists' own in the app (list_hint's markers).
@@ -20,13 +24,20 @@ RELEASES = [
              {'en': ('Links at a glance', 'A task whose notes are just a link shows a link mark and the '
                      'site. In the Inbox they gather under Caught on the Web.'),
               'ru': ('Ссылки видно сразу', 'У задачи, где в заметке только ссылка, значок и название '
-                     'сайта. Во «Входящих» такие задачи собираются в раздел «Поймано в сети».')}),
+                     'сайта. Во «Входящих» такие задачи собираются в раздел «Поймано в сети».')},
+             {'shots': [('links', None)], 'narrow': True}),
             ('note', VIOLET, [],
              {'en': ('New fonts', 'Inter and Open Runde in place of the system ones, smoother and softer.'),
-              'ru': ('Новые шрифты', 'Inter и Open Runde вместо системных, ровнее и мягче.')}),
+              'ru': ('Новые шрифты', 'Inter и Open Runde вместо системных, ровнее и мягче.')},
+             {'shots': [('font_inter', {'en': 'Inter', 'ru': 'Inter'}),
+                        ('font_open_runde', {'en': 'Open Runde', 'ru': 'Open Runde'})]}),
             ('darkThemeFilled', ORANGE, [],
              {'en': ('New home bar looks', 'Graphite, black, blue ink and paper.'),
-              'ru': ('Новые варианты нижней панели', 'Графит, чёрный, синие чернила и бумага.')}),
+              'ru': ('Новые варианты нижней панели', 'Графит, чёрный, синие чернила и бумага.')},
+             {'shots': [('bar_graphite', {'en': 'Graphite', 'ru': 'Графит'}),
+                        ('bar_black', {'en': 'Black', 'ru': 'Чёрный'}),
+                        ('bar_ink', {'en': 'Blue ink', 'ru': 'Синие чернила'}),
+                        ('bar_paper', {'en': 'Paper', 'ru': 'Бумага'})]}),
         ],
         'rest': [
             ('better', [], {'en': 'Calendar events in Today sit on a patch of their own.',
