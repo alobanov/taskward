@@ -694,10 +694,6 @@ def landing(lang):
         f'<li>{sig(mark)}{name}</li>'
         for mark, name in zip(['progress', 'delegated', 'appointment', 'important'], t['signals'])
     )
-    iphones = ''.join(
-        f'<img src="{base}img/{lang}-iphone-{i}.webp" alt="{t["shots_alt"]}" width="760" height="1651" loading="lazy">'
-        for i in range(1, 9)
-    )
     kept = ''.join(f'<li>{line}</li>' for line in t['kept'])
     ring = '<span class="o"></span>'
     find_word, found = t['find_demo']
@@ -875,10 +871,6 @@ def landing(lang):
 <div class="grid2">
 {crafts}
 </div>
-</div></section>
-
-<section class="part" id="real"><div class="wrap">
-<div class="shelf">{iphones}</div>
 </div></section>
 
 <section class="part rest"><div class="wrap">
