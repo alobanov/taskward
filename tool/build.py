@@ -163,7 +163,7 @@ T = {
                      'or a ready set. Draw one out and it lies on the desk. Pick the buttons on the bar '
                      'along the foot, too, and their order.',
         # The cards behind Today, as the Home Screen page lays them: (picture, caption).
-        'paper_shots': [('sets', 'Ready sets, drawn small'), ('holder', 'Inbox and Notes behind Today')],
+        'paper_shots': [('boxes', 'Ready sets in their boxes'), ('holder', 'Inbox and Notes behind Today')],
         'yours_h': 'Make it yours',
         'yours_say': 'Light or dark, a palette for each, the desk under the cards, the ink you write in, '
                      'how a done task is struck through, smooth or toothy paper. Or open a list edge '
@@ -373,7 +373,7 @@ T = {
                      'стоят карточки, которые выберешь ты: «Планы», «В любое время» и «Когда-нибудь», '
                      'любые три списка и проекта или готовый набор. Вытяни любую — и она ляжет на стол. '
                      'И кнопки на нижней панели тоже твои: какие и в каком порядке.',
-        'paper_shots': [('sets', 'Готовые наборы в миниатюре'), ('holder', '«Входящие» и «Заметки» за «Сегодня»')],
+        'paper_shots': [('boxes', 'Готовые наборы в коробках'), ('holder', '«Входящие» и «Заметки» за «Сегодня»')],
         'yours_h': 'Сделай своим',
         'yours_say': 'Светлая или тёмная тема и палитра для каждой, стол под карточками, цвет чернил, '
                      'как зачёркивается сделанное, гладкая или фактурная бумага. Или открой список во '

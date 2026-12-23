@@ -18,11 +18,14 @@ PINK = '#F06FB3'
 RELEASES = [
     {
         'v': '1.0.11', 'when': None, 'on': ['iphone', 'mac'],
-        'line': {'en': 'Cards behind Today your way, a Card widget, and a desk lit by the hour.', 'ru': 'Свои карточки за «Сегодня», виджет-карточка и стол, освещённый по времени суток.'},
+        'line': {'en': 'A deck in its box, cards behind Today your way, a Card widget, and a desk lit by the hour.', 'ru': 'Колода в коробке, свои карточки за «Сегодня», виджет-карточка и стол, освещённый по времени суток.'},
         'changes': [
+            ('magic', GREEN, [],
+             {'en': ('A deck in its box', 'The first launch opens on a box: turn it, peel off the seal, open the flap and draw out the cards, each one going into the holder. The ready sets come in boxes of their own too, and My own comes in a mustard box with doodles and your name on its label.'), 'ru': ('Колода в коробке', 'Первый запуск начинается с коробки: покрутите её, снимите пломбу, откройте крышку и достаньте карточки — каждая ляжет в держатель. Готовые наборы теперь тоже в своих коробках, а «Свой» приходит в горчичной коробке с дудлами и вашим именем на этикетке.')},
+             {'shots': [('boxes', None)]}),
             ('cardFile', ORANGE, [],
-             {'en': ('Cards behind Today', 'Pick up to three lists and projects to stand behind Today, or take a ready set. Each set is drawn small, as home will look.'), 'ru': ('Карточки за «Сегодня»', 'Выберите до трёх списков и проектов, которые стоят за «Сегодня», или возьмите готовый набор. Каждый нарисован в миниатюре — так будет выглядеть главная.')},
-             {'shots': [('sets', None), ('holder', None)]}),
+             {'en': ('Cards behind Today', 'Pick up to three lists and projects to stand behind Today, or take a ready set: the sets’ boxes turn by like a carousel.'), 'ru': ('Карточки за «Сегодня»', 'Выберите до трёх списков и проектов, которые стоят за «Сегодня», или возьмите готовый набор: коробки наборов листаются каруселью.')},
+             {'shots': [('holder', None)]}),
             ('list', BLUE, [],
              {'en': ('Card widget', 'Today, the Inbox or Notes on your iPhone’s Home Screen, drawn as the app draws its card. Medium, large, and the new tall size.'), 'ru': ('Виджет-карточка', '«Сегодня», «Входящие» или «Заметки» на экране «Домой» — такой же карточкой, как в приложении. Средний, большой и новый высокий размер.')},
              {'shots': [('widget_today', None), ('widget_inbox', None)]}),
