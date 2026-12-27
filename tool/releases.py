@@ -8,7 +8,8 @@ new, better or fixed. 'mac' marks what is the Mac's alone, 'pro' what is Pro's.
 
 A change may end on its pictures: pieces of the app's screen (`shots`, each a name and what it
 is called under it, or None), cut out by the app's tool/shots/site_news_test.dart and laid in by
-`python3 tool/assets.py news`; `narrow` for one standing up, shown at a phone's width.
+`python3 tool/assets.py news`; `narrow` for one standing up, shown at a phone's width; `stack` for wide ones, one under
+another and not side by side.
 """
 
 # Mark colours, the lists' own in the app (list_hint's markers).
@@ -17,7 +18,41 @@ PINK = '#F06FB3'
 
 RELEASES = [
     {
-        'v': '1.0.11', 'when': None, 'on': ['iphone', 'mac'],
+        'v': '1.0.12', 'when': None, 'on': ['iphone', 'mac'],
+        'line': {'en': 'A week on one card, three days side by side, a countdown to what’s next, and events you can drag.', 'ru': 'Неделя на одной карточке, три дня рядом, отсчёт до ближайшего и события, которые можно перетаскивать.'},
+        'changes': [
+            ('week', ORANGE, ['pro'],
+             {'en': ('The week on one card', 'Turn your iPhone on its side, and home becomes the week: seven days with their events and tasks. On a Mac, ⌘7 brings seven days from today along the window’s foot, and so does picking up a task: drop it on any day.'), 'ru': ('Неделя на одной карточке', 'Поверните iPhone на бок, и главная станет неделей: семь дней с событиями и задачами. На Mac семь дней начиная с сегодняшнего появляются внизу окна по ⌘7 или когда вы берёте задачу: бросьте её на любой день.')},
+             {'shots': [('week_phone', {'en': 'iPhone on its side', 'ru': 'iPhone на боку'}), ('week_mac', {'en': 'Along a Mac’s window', 'ru': 'Внизу окна на Mac'})], 'stack': True}),
+            ('daysThree', BLUE, ['pro'],
+             {'en': ('Three days side by side', 'The calendar lays three days next to each other by the hour. On a wide window, the whole week. Empty mornings and evenings fold away until you need them.'), 'ru': ('Три дня рядом', 'Календарь показывает три дня рядом по часам, а в широком окне всю неделю. Пустые утро и вечер свёрнуты, пока не понадобятся.')},
+             {'shots': [('three_days', None)], 'narrow': True}),
+            ('reminder', VIOLET, ['pro'],
+             {'en': ('Countdown to what’s next', 'On iPhone, a notification ten minutes before each event, with Join or Directions. An hour ahead, a countdown on the Lock Screen and in the Dynamic Island; once it starts, how far along it is.'), 'ru': ('Отсчёт до ближайшего', 'На iPhone за десять минут до каждого события приходит уведомление, из него можно подключиться к звонку или открыть маршрут. За час до начала на экране блокировки и в Dynamic Island идёт отсчёт, а потом видно, сколько уже прошло.')},
+             {'shots': [('coming_live_before', {'en': 'Before', 'ru': 'До начала'}), ('coming_live_now', {'en': 'Under way', 'ru': 'Уже идёт'})]}),
+            ('move', GREEN, ['pro'],
+             {'en': ('Events, moved by hand', 'Drag a calendar event to another time or day. If others are invited, Taskward asks first. There’s an Undo.'), 'ru': ('События можно перетаскивать', 'Перетащите событие календаря на другое время или день. Если в нём есть другие участники, Taskward сначала спросит. Перенос можно отменить.')},
+             {'shots': [('event_move', None)], 'narrow': True}),
+            ('lightTheme', YELLOW, ['pro'],
+             {'en': ('The sun on your day', 'The sun goes down beside your day as it does outside, and the moon comes up after it. What’s on now fills with ink as time passes, what’s over folds into a line, and free time opens on tasks that would fit there.'), 'ru': ('Солнце на вашем дне', 'Солнце опускается рядом с вашим днём, как за окном, а за ним поднимается луна. Текущее событие постепенно заливается чернилами, прошедшие сворачиваются в строку, а в свободном времени видны задачи, которые туда подойдут.')},
+             {'shots': [('sun', {'en': 'Under way', 'ru': 'Сейчас идёт'}), ('free', {'en': 'Free time, opened', 'ru': 'Свободное время'})]}),
+            ('note', PINK, [],
+             {'en': ('Notes, clean to read', 'Notes of tasks and projects read without Markdown’s marks: circles for boxes, dots for lists, links by their names. Tap to write, and every mark is back.'), 'ru': ('Заметки без лишних знаков', 'Заметки задач и проектов читаются без знаков Markdown: вместо скобок кружки, вместо дефисов точки, ссылки по названию. Коснитесь, чтобы писать, и все знаки вернутся.')},
+             {'shots': [('notes_read', {'en': 'Reading', 'ru': 'Чтение'}), ('notes_written', {'en': 'Writing', 'ru': 'Правка'})]}),
+        ],
+        'rest': [
+            ('new', ['pro'], {'en': 'Invitations are counted in Today, one tap from answering.', 'ru': 'Приглашения видны в «Сегодня»: одно касание — и можно ответить.'}),
+            ('new', ['pro'], {'en': 'Tap free time in the calendar for tasks that fit there.', 'ru': 'Коснитесь свободного времени в календаре — появятся задачи, которые туда подойдут.'}),
+            ('new', ['pro'], {'en': 'Share an event as text: when, where and the link.', 'ru': 'Событием можно поделиться текстом: когда, где и ссылка.'}),
+            ('better', [], {'en': 'A task’s circle and title glide from the list to its card and back.', 'ru': 'Кружок и название задачи перелетают из списка в карточку и обратно.'}),
+            ('better', [], {'en': 'More than five guests on an event fold into a line.', 'ru': 'Если в событии больше пяти участников, список сворачивается.'}),
+            ('better', [], {'en': 'Calendars look for changes by themselves while the app is open.', 'ru': 'Пока приложение открыто, календари сами проверяют изменения.'}),
+            ('fixed', [], {'en': 'A task moved past its deadline no longer shows on two days.', 'ru': 'Задача, перенесённая за свой срок, больше не видна сразу на двух днях.'}),
+            ('fixed', [], {'en': 'Hours beside the calendar stay on one line at any text size.', 'ru': 'Часы рядом с календарём не переносятся на вторую строку при любом размере текста.'}),
+        ],
+    },
+    {
+        'v': '1.0.11', 'when': (2026, 12, 24), 'on': ['iphone', 'mac'],
         'line': {'en': 'A deck in its box, cards behind Today your way, a Card widget, and a desk lit by the hour.', 'ru': 'Колода в коробке, свои карточки за «Сегодня», виджет-карточка и стол, освещённый по времени суток.'},
         'changes': [
             ('magic', GREEN, [],

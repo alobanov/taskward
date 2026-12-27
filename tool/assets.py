@@ -5,6 +5,7 @@ app's icon, the hand-drawn icons as one sprite, and the store's screenshots, sma
 `python3 tool/assets.py news` lays in only What's New's pictures: the pieces of the app's screen
 `tool/shots/site_news_test.dart` cuts out (build/site_news/{en,ru}), as img/news/{lang}-{v}-{name}.webp
 for the version they show. NEWS=<folder> reads them from elsewhere — a worktree of the app's.
+`python3 tool/assets.py news 1.0.12` lays in that version's alone.
 """
 import os, re, sys
 from pathlib import Path
@@ -20,7 +21,7 @@ def webp(src, dst, width=None, quality=82):
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     im.save(IMG / dst, 'WEBP', quality=quality, method=6)
 
-def news():
+def news(only=None):
     """Every picture a change in releases.py names, in both languages, 900 wide: twice the
     widest it is shown at on a wide page, near three times on a phone's."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -28,6 +29,8 @@ def news():
     (IMG / 'news').mkdir(exist_ok=True)
     count = 0
     for r in RELEASES:
+        if only and r['v'] != only:
+            continue
         for change in r['changes']:
             if len(change) < 5:
                 continue
@@ -37,8 +40,8 @@ def news():
                     count += 1
     print('ok', count, 'pictures')
 
-if sys.argv[1:] == ['news']:
-    news()
+if sys.argv[1:2] == ['news']:
+    news(*sys.argv[2:3])
     sys.exit()
 
 # `python3 tool/assets.py icons` lays in only the icons' sprite.
@@ -61,7 +64,7 @@ names = ['export', 'favoriteFilled', 'today', 'list', 'archive', 'check', 'flagF
          'reminderFilled', 'tag', 'paperLines', 'darkThemeFilled', 'project', 'notebook',
          'search', 'knight', 'more', 'lock', 'backup', 'success', 'add', 'voice', 'magic', 'time',
          'cardFile', 'note', 'repeat', 'tomato', 'paperDots', 'pro', 'progress', 'sliders',
-         'reminder', 'lightTheme', 'love', 'eraser']
+         'reminder', 'lightTheme', 'love', 'eraser', 'week', 'daysThree', 'move']
 # An icon the app has since dropped or renamed keeps the symbol the sprite already has.
 kept = dict(re.findall(r'(<symbol id="([^"]+)".*?</symbol>)', (IMG / 'icons.svg').read_text(), re.S))
 kept = {name: symbol for symbol, name in kept.items()}

@@ -1677,7 +1677,7 @@ def _shots(lang, v, heading, shown):
                     f'decoding="async" alt="{alt}">'
                     + (f'<figcaption>{said}</figcaption>' if said else '') + '</figure>')
     narrow = ' narrow' if shown.get('narrow') else ''
-    many = ' pairs' if len(figs) > 1 else ''
+    many = ' pairs' if len(figs) > 1 and not shown.get('stack') else ''
     return f'<div class="shots{narrow}{many}">' + ''.join(figs) + '</div>'
 
 
