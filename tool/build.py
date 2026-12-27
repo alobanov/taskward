@@ -1641,11 +1641,11 @@ CL = {
     'en': {'title': 'What’s new', 'desc': 'Every version of Taskward, the newest first.',
            'soon': 'On review — coming soon', 'rest': 'Everything else in {v}', 'first': 'What was in it',
            'labels': {'new': 'New', 'better': 'Better', 'fixed': 'Fixed'}, 'mac': 'Mac', 'pro': 'Pro',
-           'on': {'iphone': 'iPhone', 'mac': 'Mac'}},
+           'on': {'ipad': 'iPad', 'iphone': 'iPhone', 'mac': 'Mac'}},
     'ru': {'title': 'Что нового', 'desc': 'Все версии Taskward, новые сверху.',
            'soon': 'На проверке — скоро', 'rest': 'Всё остальное в {v}', 'first': 'Что в ней было',
            'labels': {'new': 'Новое', 'better': 'Лучше', 'fixed': 'Исправлено'}, 'mac': 'Mac', 'pro': 'Pro',
-           'on': {'iphone': 'iPhone', 'mac': 'Mac'}},
+           'on': {'ipad': 'iPad', 'iphone': 'iPhone', 'mac': 'Mac'}},
 }
 
 

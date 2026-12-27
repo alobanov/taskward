@@ -18,6 +18,29 @@ PINK = '#F06FB3'
 
 RELEASES = [
     {
+        'v': '1.0.13', 'when': None, 'on': ['ipad', 'iphone', 'mac'],
+        'line': {'en': 'Taskward comes to iPad: your lists beside your day, in a window of any size.', 'ru': 'Taskward теперь на iPad: списки рядом с вашим днём, в окне любого размера.'},
+        'changes': [
+            ('list', BLUE, [],
+             {'en': ('Taskward on iPad', 'Lists, projects and the calendar in a sidebar, the open card beside them, upright or on its side. Your tasks arrive from your iPhone and Mac over iCloud.'), 'ru': ('Taskward на iPad', 'Списки, проекты и календарь в боковой панели, рядом открытая карточка, в любом положении экрана. Задачи с iPhone и Mac приходят через iCloud.')},
+             {'shots': [('ipad_side', None)]}),
+            ('drag', GREEN, [],
+             {'en': ('In any window', 'Put Taskward beside another app, or draw its window as small as a phone: the sidebar gives way to cards. What you’re writing stays as the window changes.'), 'ru': ('В окне любого размера', 'Поставьте Taskward рядом с другим приложением или уменьшите окно до размера телефона: вместо боковой панели появятся карточки. То, что вы пишете, при этом остаётся на месте.')},
+             {'shots': [('ipad_narrow', None)], 'narrow': True}),
+            ('cardFile', ORANGE, [],
+             {'en': ('Or cards in a holder', 'Prefer the wooden holder from your iPhone? Pick it in Settings, Appearance, Window, and it stays at any size.'), 'ru': ('Или карточки в держателе', 'Больше нравится деревянный держатель, как на iPhone? Выберите его в «Настройки» → «Внешний вид» → «Окно», и он останется при любом размере.')},
+             {'shots': [('ipad_cards', None)], 'narrow': True}),
+            ('keypad', VIOLET, [],
+             {'en': ('Quick from a keyboard', '⌘N writes a task, ⌘F finds anything, ⌘1 to ⌘6 open your lists, ⌘K completes. They work in a Russian layout too.'), 'ru': ('Быстро с клавиатуры', '⌘N — новая задача, ⌘F — поиск, ⌘1–⌘6 открывают списки, ⌘K отмечает задачу выполненной. В русской раскладке тоже работает.')}),
+        ],
+        'rest': [
+            ('new', [], {'en': 'On iPad, save a page from Safari as a task: Share, then Taskward.', 'ru': 'На iPad страницу из Safari можно сохранить задачей: «Поделиться», затем Taskward.'}),
+            ('better', ['mac'], {'en': 'Sync Now is in the app’s menu.', 'ru': '«Синхронизировать» теперь есть в меню приложения.'}),
+            ('fixed', [], {'en': 'What you’re writing stays when the window changes size.', 'ru': 'То, что вы пишете, остаётся на месте, когда меняется размер окна.'}),
+            ('fixed', [], {'en': 'Calendar events are no longer cut short at large text sizes.', 'ru': 'События календаря больше не обрезаются при крупном тексте.'}),
+        ],
+    },
+    {
         'v': '1.0.12', 'when': None, 'on': ['iphone', 'mac'],
         'line': {'en': 'A week on one card, three days side by side, a countdown to what’s next, and events you can drag.', 'ru': 'Неделя на одной карточке, три дня рядом, отсчёт до ближайшего и события, которые можно перетаскивать.'},
         'changes': [
