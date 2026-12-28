@@ -64,7 +64,7 @@ names = ['export', 'favoriteFilled', 'today', 'list', 'archive', 'check', 'flagF
          'reminderFilled', 'tag', 'paperLines', 'darkThemeFilled', 'project', 'notebook',
          'search', 'knight', 'more', 'lock', 'backup', 'success', 'add', 'voice', 'magic', 'time',
          'cardFile', 'note', 'repeat', 'tomato', 'paperDots', 'pro', 'progress', 'sliders',
-         'reminder', 'lightTheme', 'love', 'eraser', 'week', 'daysThree', 'move', 'drag', 'keypad']
+         'reminder', 'lightTheme', 'love', 'eraser', 'week', 'daysThree', 'move', 'drag', 'keypad', 'eye', 'share']
 # An icon the app has since dropped or renamed keeps the symbol the sprite already has.
 kept = dict(re.findall(r'(<symbol id="([^"]+)".*?</symbol>)', (IMG / 'icons.svg').read_text(), re.S))
 kept = {name: symbol for symbol, name in kept.items()}

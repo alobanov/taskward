@@ -19,7 +19,7 @@ PINK = '#F06FB3'
 RELEASES = [
     {
         'v': '1.0.13', 'when': None, 'on': ['ipad', 'iphone', 'mac'],
-        'line': {'en': 'Taskward comes to iPad: your lists beside your day, in a window of any size.', 'ru': 'Taskward теперь на iPad: списки рядом с вашим днём, в окне любого размера.'},
+        'line': {'en': 'Taskward comes to iPad: your lists beside your day, in a window of any size. And ready-made lists on every device.', 'ru': 'Taskward теперь на iPad: списки рядом с вашим днём, в окне любого размера. И готовые списки на всех устройствах.'},
         'changes': [
             ('list', BLUE, [],
              {'en': ('Taskward on iPad', 'Lists, projects and the calendar in a sidebar, the open card beside them, upright or on its side. Your tasks arrive from your iPhone and Mac over iCloud.'), 'ru': ('Taskward на iPad', 'Списки, проекты и календарь в боковой панели, рядом открытая карточка, в любом положении экрана. Задачи с iPhone и Mac приходят через iCloud.')},
@@ -32,6 +32,15 @@ RELEASES = [
              {'shots': [('ipad_cards', None)], 'narrow': True}),
             ('keypad', VIOLET, [],
              {'en': ('Quick from a keyboard', '⌘N writes a task, ⌘F finds anything, ⌘1 to ⌘6 open your lists, ⌘K completes. They work in a Russian layout too.'), 'ru': ('Быстро с клавиатуры', '⌘N — новая задача, ⌘F — поиск, ⌘1–⌘6 открывают списки, ⌘K отмечает задачу выполненной. В русской раскладке тоже работает.')}),
+            ('paperLines', YELLOW, [],
+             {'en': ('Ready-made lists', 'Packing, moving house, a dinner for friends: 42 lists already written. Find one by a word, pick up its card and turn it over to read. A short one becomes a task with a checklist, a long one a project.'), 'ru': ('Готовые списки', 'Сборы в дорогу, переезд, ужин для друзей: 42 списка уже написаны. Найдите нужный по слову, возьмите карточку и переверните, чтобы прочитать. Короткий станет задачей с чек-листом, большой — проектом.')},
+             {'shots': [('ready_page', {'en': 'By topic', 'ru': 'По темам'}), ('ready_card', {'en': 'Turned over', 'ru': 'На обороте'})]}),
+            ('eye', PINK, ['pro'],
+             {'en': ('Zen, clean to read', 'Zen shows your words without Markdown’s marks, just as notes do. Tap to write, and the marks are back with the line still in its place. The sounds play on until you leave zen, even with the phone locked.'), 'ru': ('Дзен без лишних знаков', 'Дзен показывает текст без знаков Markdown, как и заметки. Коснитесь, чтобы писать: знаки вернутся, а строка останется на месте. Звуки играют, пока вы сами не выйдете из дзена, даже на заблокированном телефоне.')},
+             {'shots': [('zen_read', {'en': 'Reading', 'ru': 'Чтение'}), ('zen_written', {'en': 'Writing', 'ru': 'Правка'})]}),
+            ('share', BLUE, [],
+             {'en': ('Notes as PDF, Word and more', 'Take a task or a note out as a file. TXT, Markdown and RTF are free; PDF, HTML, DOCX and JPG come with Pro. A JPG is drawn on the note’s own paper.'), 'ru': ('Заметки в PDF и Word', 'Задачу или заметку можно сохранить файлом. TXT, Markdown и RTF бесплатно, PDF, HTML, DOCX и JPG — в Pro. JPG рисуется на той же бумаге, что и заметка.')},
+             {'shots': [('export_sheet', {'en': 'Seven kinds of file', 'ru': 'Семь форматов'}), ('export_picture', {'en': 'A JPG', 'ru': 'Картинка JPG'})]}),
         ],
         'rest': [
             ('new', [], {'en': 'On iPad, save a page from Safari as a task: Share, then Taskward.', 'ru': 'На iPad страницу из Safari можно сохранить задачей: «Поделиться», затем Taskward.'}),
@@ -135,7 +144,7 @@ RELEASES = [
         'line': {'en': 'New fonts, links at a glance, and new looks for the home bar.',
                  'ru': 'Новые шрифты, ссылки видно сразу и новые варианты нижней панели.'},
         'changes': [
-            ('export', BLUE, [],
+            ('share', BLUE, [],
              {'en': ('Links at a glance', 'A task whose notes are just a link shows a link mark and the '
                      'site. In the Inbox they gather under Caught on the Web.'),
               'ru': ('Ссылки видно сразу', 'У задачи, где в заметке только ссылка, значок и название '
@@ -191,7 +200,7 @@ RELEASES = [
         'line': {'en': 'Link previews, room to write in a new task, and a quicker app.',
                  'ru': 'Превью ссылок, место для письма в новой задаче и приложение быстрее.'},
         'changes': [
-            ('export', BLUE, [],
+            ('share', BLUE, [],
              {'en': ('Link previews', 'Hold a link in a task’s notes and choose Load Preview: its picture, '
                      'title and site appear under the notes.'),
               'ru': ('Превью ссылок', 'Удерживай ссылку в заметках задачи и выбери «Подгрузить превью»: '
