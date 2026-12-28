@@ -1627,18 +1627,36 @@ def doc(lang, kind, pages):
 
 
 # What's new: every version, the newest first (tool/releases.py), as Boop's site has it — a
-# version's number large, with no date, a line of what it is about, its changes that
+# version's number large and when it came out, a line of what it is about, its changes that
 # matter each by its mark, and the rest labelled new, better or fixed.
+MONTHS = {
+    'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+           'October', 'November', 'December'],
+    'ru': ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября',
+           'октября', 'ноября', 'декабря'],
+    'ru_alone': ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь',
+                 'октябрь', 'ноябрь', 'декабрь'],
+}
 CL = {
     'en': {'title': 'What’s new', 'desc': 'Every version of Taskward, the newest first.',
-           'rest': 'Everything else in {v}', 'first': 'What was in it',
+           'soon': 'On review — coming soon', 'rest': 'Everything else in {v}', 'first': 'What was in it',
            'labels': {'new': 'New', 'better': 'Better', 'fixed': 'Fixed'}, 'mac': 'Mac', 'pro': 'Pro',
            'on': {'ipad': 'iPad', 'iphone': 'iPhone', 'mac': 'Mac'}},
     'ru': {'title': 'Что нового', 'desc': 'Все версии Taskward, новые сверху.',
-           'rest': 'Всё остальное в {v}', 'first': 'Что в ней было',
+           'soon': 'На проверке — скоро', 'rest': 'Всё остальное в {v}', 'first': 'Что в ней было',
            'labels': {'new': 'Новое', 'better': 'Лучше', 'fixed': 'Исправлено'}, 'mac': 'Mac', 'pro': 'Pro',
            'on': {'ipad': 'iPad', 'iphone': 'iPhone', 'mac': 'Mac'}},
 }
+
+
+def _when(lang, when):
+    if when is None:
+        return CL[lang]['soon']
+    if len(when) == 2:
+        y, m = when
+        return f'{MONTHS["ru_alone"][m - 1].capitalize()} {y}' if lang == 'ru' else f'{MONTHS["en"][m - 1]} {y}'
+    y, m, d = when
+    return f'{d} {MONTHS["ru"][m - 1]} {y}' if lang == 'ru' else f'{MONTHS["en"][m - 1]} {d}, {y}'
 
 
 def _marks(lang, marks):
@@ -1674,8 +1692,9 @@ def changelog(lang):
     for r in RELEASES:
         v = r['v']
         on = ' · '.join(c['on'][p] for p in r['on'])
+        soon = ' soon' if r['when'] is None else ''
         parts = [f'<section class="release" id="v{v}">',
-                 f'<header class="rel-head"><h2>{v}</h2>'
+                 f'<header class="rel-head"><h2>{v}</h2><span class="when{soon}">{_when(lang, r["when"])}</span>'
                  f'<span class="on">{on}</span></header>',
                  f'<p class="tagline">{r["line"][lang]}</p>']
         for mark, colour, marks, words, *shown in r['changes']:

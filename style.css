@@ -692,7 +692,8 @@ footer .badge img { display: block; }
 .release:last-child { background: none; padding-bottom: 0; margin-bottom: 0; }
 .rel-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 14px; }
 .changelog .rel-head h2 { margin: 0; font-size: 40px; line-height: 1.1; }
-.rel-head .on { color: var(--pencil); font-size: 16px; }
+.rel-head .when, .rel-head .on { color: var(--pencil); font-size: 16px; }
+.rel-head .when.soon { color: var(--blue); }
 .changelog .tagline { margin: 4px 0 0; font-size: 20px; line-height: 1.35; }
 .change { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 16px; margin-top: 22px; }
 .change h3 { margin: 6px 0 2px; font-size: 21px; font-weight: 400; line-height: 1.2; }
