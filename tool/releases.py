@@ -1,7 +1,8 @@
 """What's new: every version of Taskward, the newest first, in both languages — from the
 What's New each one went to the App Store with (App Store Connect, en-US and ru).
 
-A version: its number; when it came out — a day, a month, or None while it is on review; its
+A version: its number; when it came out — a day, a month, or None while it is on review, not
+written on the page, only for which version is the latest out; its
 platforms; a line of what it is about; its two or three changes that matter, each with a mark
 from the icons' sprite and a colour, as the app marks its lists; and the rest, each labelled
 new, better or fixed. 'mac' marks what is the Mac's alone, 'pro' what is Pro's.
